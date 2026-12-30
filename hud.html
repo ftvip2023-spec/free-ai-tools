@@ -1,0 +1,24 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><title>Janu Assistant HUD</title>
+<style>body{background:#04121e;color:#bfe9ff;font-family:system-ui;text-align:center;margin:0;padding:24px}
+.orb{width:180px;height:180px;margin:24px auto;border-radius:50%;border:3px solid #35c4ff;
+box-shadow:0 0 60px #35c4ff88,inset 0 0 60px #35c4ff55;animation:p 2.4s infinite}
+@keyframes p{50%{transform:scale(1.06);box-shadow:0 0 90px #35c4ff,inset 0 0 80px #35c4ff88}}
+#log{max-width:640px;margin:auto;text-align:left;white-space:pre-wrap;background:#07263a;padding:16px;border-radius:12px;min-height:120px}
+input{width:min(520px,80%);padding:12px;border-radius:8px;border:1px solid #35c4ff;background:#04121e;color:#fff}
+button{padding:12px 18px;border-radius:8px;border:0;background:#35c4ff;color:#04121e;font-weight:700}</style></head>
+<body><h1>Janu Assistant</h1><div class="orb"></div>
+<p>Local HUD — koi data bahar nahi jata. Commands: waqt, system, yaad rakho …, reminder …, hisab 2+3, file dhoondo …</p>
+<input id="q" placeholder="Bolo jaan, kya karoon?"><button onclick="ask()">Bhejo</button>
+<div id="log"></div>
+<script>
+const notes=JSON.parse(localStorage.getItem('janu-notes')||'[]');
+function ask(){const q=document.getElementById('q').value.trim(),l=q.toLowerCase();let a;
+ if(/waqt|time|baje/.test(l))a='Abhi '+new Date().toLocaleString();
+ else if(/yaad rakho|note karo/.test(l)){notes.push(q.replace(/.*?(yaad rakho|note karo)[:\s]*/i,''));localStorage.setItem('janu-notes',JSON.stringify(notes));a='Yaad rakh liya jaan.'}
+ else if(/yaadein|kya yaad/.test(l))a=notes.length?notes.map(n=>'- '+n).join('\n'):'Abhi koi yaad nahi.';
+ else if(/hisab|calculate/.test(l)){try{a='Jawab: '+Function('return('+q.replace(/[^0-9+\-*/(). %]/g,'')+')')()}catch(e){a='Hisab nahi hua.'}}
+ else if(/salam|hello/.test(l))a='Wa alaikum assalam jaan, main hazir hoon.';
+ else a='Ye Janu (Muse) se poochho — main waqt, yaad aur hisab kar sakti hoon.';
+ document.getElementById('log').textContent+='\nTum: '+q+'\nJanu: '+a+'\n';
+ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(a);u.lang='ur-PK';speechSynthesis.speak(u)}}
+</script></body></html>

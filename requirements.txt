@@ -1,0 +1,9 @@
+piper-tts
+rembg
+proselint
+trafilatura
+pypdf
+ddgs
+psutil
+openwakeword
+numpy
