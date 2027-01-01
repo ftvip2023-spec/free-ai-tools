@@ -12,7 +12,7 @@
   "note": "Asal paid service ke andar connect nahi hua; ye muft badal alag se local chalta hai. FTVIP App ke Paid Check / Muft Badal section mein ye entry add ki ja sakti hai.",
   "paid": false,
   "price": "free (MIT)",
-  "replaces": "Perplexity paid connector gate + Claude ke paid/card/login rukay hue Ahrefs, Context7, Exa, Speko, TikTok for Business, Plaud, Strava, Unsplash ke aam kaam",
+  "replaces": "Sab AI (Claude, Claude Code, Kimi, Grok, Gemini, ChatGPT, DeepSeek, Perplexity, Mistral, Copilot, Poe, Character.AI) ke paid/card connectors ke aam kaam",
   "status": "ready-local",
   "tools": [
     "task_add",
@@ -39,7 +39,11 @@
     "fitness_log_add",
     "fitness_summary",
     "image_search",
-    "local_image_search"
+    "local_image_search",
+    "budget_planner",
+    "social_post_planner",
+    "invoice_calculate",
+    "unit_convert"
   ],
   "type": "mcp-connector-hub"
 }

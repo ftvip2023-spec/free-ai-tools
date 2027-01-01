@@ -38,3 +38,12 @@ Sirf Python 3.10+ chahiye, koi package, key, account ya card nahi.
 Ye asal paid services ke andar ka bypass nahi hai aur un ke andar connect
 nahi hota. Muft badal alag se local chaltay hain aur har tool ki had README
 aur `registry.json` mein saaf likhi hai. License MIT hai — sab ke liye free.
+
+## Sab AI ke liye (v1.2.0)
+
+Claude, Claude Code, Kimi, Grok, Gemini, ChatGPT, DeepSeek, Perplexity,
+Mistral, Copilot, Poe, Character.AI — sab ki paid/card registry
+`registry.json` ke `ai_platforms` mein hai: paisay kyun, kaam kya, muft
+badal kya, had kya. Naye tools: `budget_planner`, `social_post_planner`,
+`invoice_calculate`, `unit_convert`. Kul 29 tools, MIT, sab ke liye free.
+Asal paid gate bypass nahi hota; badal alag local chalta hai.

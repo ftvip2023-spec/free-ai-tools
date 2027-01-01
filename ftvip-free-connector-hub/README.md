@@ -102,3 +102,17 @@ python3 -m unittest test_hub -v
 ## License
 
 MIT — muft istemal karo, aagay baanto, behtar banao.
+
+## Sab AI registry (v1.2.0)
+
+`registry.json` ke `ai_platforms` mein Claude, Claude Code, Kimi, Grok,
+Gemini, ChatGPT, DeepSeek, Perplexity, Mistral, Copilot, Poe aur
+Character.AI — har ek ke paid/card walay mashhoor connectors, paisay ki
+wajah, un ka kaam, muft badal tool aur had likhi hai. Naye tools:
+`budget_planner` (financial data badal), `social_post_planner`
+(Hootsuite/Buffer badal), `invoice_calculate` (Xero/QuickBooks badal),
+`unit_convert` (paid converter badal). Kul **29 tools**.
+
+Jahan kisi AI ke andar MCP/custom connector support ho wahan ye hub wahan
+add ho sakta hai; jahan support nahi wahan ye alag local chalta hai. Kisi
+asal paid service ke andar connect honay ya gate bypass ka dawa nahi hai.

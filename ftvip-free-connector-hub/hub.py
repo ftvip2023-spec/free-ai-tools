@@ -545,6 +545,54 @@ def local_image_search(folder, query=""):
     return {"folder": root, "query": query, "results": results}
 
 
+# ---------- sab AI ke aam paid kaam ke muft badal ----------
+def budget_planner(income, expenses=None):
+    """Financial data/CRM paid tools badal: local budget hisaab."""
+    income=float(income); expenses=expenses or {}
+    if isinstance(expenses,str): expenses=json.loads(expenses)
+    total=sum(float(v) for v in expenses.values())
+    return {"income":income,"expenses":expenses,"total_expenses":round(total,2),
+            "remaining":round(income-total,2),
+            "savings_percent":round((income-total)/income*100,2) if income else 0,
+            "note":"Local budget planner hai; bank/market/credit data ka dawa nahi."}
+
+def social_post_planner(topic, days=7, platforms=None):
+    """Hootsuite/Buffer badal: social content calendar plan, auto-post nahi."""
+    platforms=platforms or ["Facebook","Instagram","TikTok","WhatsApp Status"]
+    if isinstance(platforms,str): platforms=[p.strip() for p in platforms.split(",") if p.strip()]
+    kinds=["Masla aur hal","Asal product dikhao","Customer sawal ka jawab","Peeche ka kaam/process","Rate/quality wazahat","Review ya saboot","Offer aur action"]
+    return {"topic":topic,"days":int(days),"platforms":platforms,
+      "calendar":[{"day":i+1,"idea":kinds[i%len(kinds)],"caption_hook":f"{topic}: {kinds[i%len(kinds)]}",
+                   "checklist":["Asal tasveer/video","Saaf caption","Ek action: message/call"]} for i in range(int(days))],
+      "note":"Sirf plan hai; kisi account mein auto-post nahi hota."}
+
+def invoice_calculate(items, tax_percent=0, discount=0):
+    """Xero/QuickBooks badal: local invoice hisaab."""
+    if isinstance(items,str): items=json.loads(items)
+    lines=[]
+    for it in items:
+        qty=float(it.get("qty",1)); price=float(it.get("price",0))
+        lines.append({"name":it.get("name","item"),"qty":qty,"price":price,"amount":round(qty*price,2)})
+    subtotal=round(sum(x["amount"] for x in lines),2)
+    tax=round((subtotal-float(discount))*float(tax_percent)/100,2)
+    return {"items":lines,"subtotal":subtotal,"discount":float(discount),"tax":tax,
+            "total":round(subtotal-float(discount)+tax,2),
+            "note":"Local hisaab hai; accounting/tax filing ka badal nahi."}
+
+_UNITS={("km","mile"):0.621371,("mile","km"):1.60934,("kg","lb"):2.20462,("lb","kg"):0.453592,
+("inch","cm"):2.54,("cm","inch"):0.393701,("feet","meter"):0.3048,("meter","feet"):3.28084,
+("liter","gallon"):0.264172,("gallon","liter"):3.78541}
+def unit_convert(value, from_unit, to_unit):
+    """Paid calculator/converter badal."""
+    f=str(from_unit).lower(); t=str(to_unit).lower(); v=float(value)
+    if f==t: result=v
+    elif (f,t) in _UNITS: result=v*_UNITS[(f,t)]
+    elif f in ("celsius","c") and t in ("fahrenheit","f"): result=v*9/5+32
+    elif f in ("fahrenheit","f") and t in ("celsius","c"): result=(v-32)*5/9
+    else: raise ValueError("Ye conversion support nahi: km/mile, kg/lb, inch/cm, feet/meter, liter/gallon, celsius/fahrenheit")
+    return {"value":v,"from":f,"to":t,"result":round(result,6)}
+
+
 # ---------- registry / agents ----------
 def registry():
     with open(REGISTRY_PATH, encoding="utf-8") as fh:
@@ -598,6 +646,10 @@ TOOLS = {
     "local_image_search": (local_image_search,
                            "Unsplash badal: local image library search",
                            ["folder"]),
+    "budget_planner": (budget_planner, "Financial paid tools badal: budget hisaab", ["income"]),
+    "social_post_planner": (social_post_planner, "Hootsuite badal: social calendar plan", ["topic"]),
+    "invoice_calculate": (invoice_calculate, "Xero badal: invoice hisaab", ["items"]),
+    "unit_convert": (unit_convert, "Paid converter badal: unit conversion", ["value","from_unit","to_unit"]),
 }
 
 
@@ -624,7 +676,7 @@ def serve_mcp():
                 result = {"protocolVersion": "2024-11-05",
                           "capabilities": {"tools": {}},
                           "serverInfo": {"name": "ftvip-free-connector-hub",
-                                         "version": "1.1.0"}}
+                                         "version": "1.2.0"}}
             elif method == "tools/list":
                 result = {"tools": [
                     {"name": n, "description": d,

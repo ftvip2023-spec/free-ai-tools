@@ -158,9 +158,19 @@ class TestHub(unittest.TestCase):
         lines = [json.loads(l) for l in out.strip().splitlines()]
         self.assertEqual(lines[0]["result"]["serverInfo"]["name"],
                          "ftvip-free-connector-hub")
-        self.assertGreaterEqual(len(lines[1]["result"]["tools"]), 25)
+        self.assertGreaterEqual(len(lines[1]["result"]["tools"]), 29)
         self.assertIn("42", lines[2]["result"]["content"][0]["text"])
 
+    def test_all_ai_registry_and_new_tools(self):
+        reg=hub.registry(); ais=[x["ai"] for x in reg["ai_platforms"]]
+        for expected in ("Claude","Claude Code","Kimi","Grok","Gemini","ChatGPT","DeepSeek","Perplexity","Mistral","Copilot","Poe","Character.AI"):
+            self.assertIn(expected,ais)
+        for p in reg["ai_platforms"]:
+            self.assertTrue(p["paid_gate"]); self.assertTrue(p["connectors"])
+        self.assertEqual(hub.budget_planner(1000,{"rent":400})["remaining"],600)
+        self.assertEqual(len(hub.social_post_planner("paaye",3)["calendar"]),3)
+        self.assertEqual(hub.invoice_calculate([{"name":"leg","qty":4,"price":100}],0,50)["total"],350)
+        self.assertAlmostEqual(hub.unit_convert(1,"km","mile")["result"],0.621371)
 
 if __name__ == "__main__":
     unittest.main()

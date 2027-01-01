@@ -1,4 +1,211 @@
 {
+  "ai_platforms": [
+    {
+      "ai": "Claude",
+      "connectors": [
+        {
+          "free_alternative_tool": "seo_check / fitness_log_add",
+          "limitation": "Public/local data only",
+          "name": "Ahrefs/Strava",
+          "what_it_does": "SEO / fitness data",
+          "why_paid_or_login": "Paid subscription"
+        },
+        {
+          "free_alternative_tool": "recording_organizer",
+          "limitation": "Local files only",
+          "name": "Plaud",
+          "what_it_does": "Device recordings",
+          "why_paid_or_login": "Device+account"
+        }
+      ],
+      "paid_gate": "Free plan par kuch connectors account/paid mangtay hain; Claude Code Free mein shamil nahi"
+    },
+    {
+      "ai": "Claude Code",
+      "connectors": [
+        {
+          "free_alternative_tool": "agents_list + local MCP hub tools",
+          "limitation": "Agents registry only, run nahi hotay Free par",
+          "name": "Claude Code Pro",
+          "what_it_does": "Terminal coding agent",
+          "why_paid_or_login": "Paid plan"
+        }
+      ],
+      "paid_gate": "Pro/Max paid plan ke baghair code agent nahi chalta"
+    },
+    {
+      "ai": "Kimi",
+      "connectors": [
+        {
+          "free_alternative_tool": "budget_planner + web_search",
+          "limitation": "Live licensed market data nahi",
+          "name": "Wind/S&P/Gildata/iFinD financial data",
+          "what_it_does": "Market/financial data",
+          "why_paid_or_login": "Membership paid data license"
+        },
+        {
+          "free_alternative_tool": "voice_script_planner + image_search",
+          "limitation": "Script/plan aur open images only",
+          "name": "Audio/Video Generation",
+          "what_it_does": "Media banana",
+          "why_paid_or_login": "Membership credits"
+        }
+      ],
+      "paid_gate": "Membership plugins paid hain"
+    },
+    {
+      "ai": "Grok",
+      "connectors": [
+        {
+          "free_alternative_tool": "budget_planner",
+          "limitation": "Asal account/trading nahi",
+          "name": "Brokerage/payment apps",
+          "what_it_does": "Trading/payment account data",
+          "why_paid_or_login": "Financial account+regulations"
+        },
+        {
+          "free_alternative_tool": "tiktok_ad_planner jaisa ad planner usool / social_post_planner",
+          "limitation": "Plan only, ads nahi chaltay",
+          "name": "X Ads",
+          "what_it_does": "X ads chalana",
+          "why_paid_or_login": "Ads account+budget"
+        }
+      ],
+      "paid_gate": "Kuch Connect Apps financial/paid/specialist account mangtay hain"
+    },
+    {
+      "ai": "Gemini",
+      "connectors": [
+        {
+          "free_alternative_tool": "social_post_planner",
+          "limitation": "Plan only, auto-post nahi",
+          "name": "Hootsuite",
+          "what_it_does": "Social scheduling/analytics",
+          "why_paid_or_login": "Paid plan"
+        },
+        {
+          "free_alternative_tool": "invoice_calculate + budget_planner",
+          "limitation": "Local hisaab only, tax filing nahi",
+          "name": "Xero",
+          "what_it_does": "Accounting/invoices",
+          "why_paid_or_login": "Account+subscription"
+        },
+        {
+          "free_alternative_tool": "budget_planner",
+          "limitation": "Credit report nahi milta, hassas data nahi mangna",
+          "name": "Experian",
+          "what_it_does": "Credit report",
+          "why_paid_or_login": "Sensitive identity data"
+        }
+      ],
+      "paid_gate": "Kuch connectors paid ya account mangtay hain"
+    },
+    {
+      "ai": "ChatGPT",
+      "connectors": [
+        {
+          "free_alternative_tool": "web_search/web_fetch + local tools",
+          "limitation": "Account data nahi",
+          "name": "Account/OAuth plugins",
+          "what_it_does": "Third-party account data",
+          "why_paid_or_login": "Login/API key"
+        },
+        {
+          "free_alternative_tool": "calculate + unit_convert",
+          "limitation": "Basic math/conversion only",
+          "name": "Wolfram/paid calculators",
+          "what_it_does": "Advanced math/data",
+          "why_paid_or_login": "Paid tier"
+        }
+      ],
+      "paid_gate": "Kuch plugins account/OAuth/paid mangtay hain"
+    },
+    {
+      "ai": "DeepSeek",
+      "connectors": [
+        {
+          "free_alternative_tool": "web_search + hub tools (MCP jahan support ho)",
+          "limitation": "DeepSeek ke andar install ka dawa nahi",
+          "name": "External paid APIs",
+          "what_it_does": "Search/data/media",
+          "why_paid_or_login": "API key/credits"
+        }
+      ],
+      "paid_gate": "Zyada tar chat hai; connector ecosystem mehdood, bahar ke tools account mangtay hain"
+    },
+    {
+      "ai": "Perplexity",
+      "connectors": [
+        {
+          "free_alternative_tool": "Pura hub 29 tools",
+          "limitation": "Perplexity ke andar bypass nahi",
+          "name": "Mazeed connectors",
+          "what_it_does": "Tasks/notes/search waghera",
+          "why_paid_or_login": "Paid plan gate"
+        }
+      ],
+      "paid_gate": "Computer connectors Pro $20/Max $200 gate"
+    },
+    {
+      "ai": "Mistral",
+      "connectors": [
+        {
+          "free_alternative_tool": "image_search + social_post_planner",
+          "limitation": "Design editor nahi, open images/plan only",
+          "name": "Canva / Canva Custom MCP",
+          "what_it_does": "Design banana/edit",
+          "why_paid_or_login": "Account+MFA+developer app"
+        }
+      ],
+      "paid_gate": "Canva connector MFA/developer setup mangta hai"
+    },
+    {
+      "ai": "Copilot",
+      "connectors": [
+        {
+          "free_alternative_tool": "web_search",
+          "limitation": "Public search only",
+          "name": "LinkedIn Hiring Pro",
+          "what_it_does": "Hiring search",
+          "why_paid_or_login": "Paid subscription"
+        },
+        {
+          "free_alternative_tool": "invoice_calculate + budget_planner",
+          "limitation": "Asal payment data nahi",
+          "name": "PayPal/Stripe",
+          "what_it_does": "Payment data",
+          "why_paid_or_login": "Financial account"
+        }
+      ],
+      "paid_gate": "Microsoft 365 / paid sources aur account permissions"
+    },
+    {
+      "ai": "Poe",
+      "connectors": [
+        {
+          "free_alternative_tool": "Hub local tools jahan MCP support ho",
+          "limitation": "Premium model ka badal nahi",
+          "name": "Paid bots/points",
+          "what_it_does": "Premium models",
+          "why_paid_or_login": "Subscription/points"
+        }
+      ],
+      "paid_gate": "Kuch bots/points paid subscription mangtay hain"
+    },
+    {
+      "ai": "Character.AI",
+      "connectors": [
+        {
+          "free_alternative_tool": "note_add/note_search local memory notes",
+          "limitation": "Character chat ka badal nahi",
+          "name": "c.ai+",
+          "what_it_does": "Premium chat features",
+          "why_paid_or_login": "Subscription"
+        }
+      ],
+      "paid_gate": "c.ai+ paid features"
+    }
+  ],
   "categories": [
     {
       "category": "Tasks / To-do",
@@ -128,72 +335,72 @@
   ],
   "license": "MIT",
   "name": "FTVIP Free Connector Registry",
-  "note": "Perplexity Free plan par Computer mein mazeed connectors/plugins add karna Pro/Max paid gate par rukta hai. Ye registry har aam paid connector category ke liye muft badal batati hai. Ye kisi paid service ke andar ka bypass nahi hai; badal alag se local/free chalta hai. Is file mein koi personal maloomat, email, phone, password ya token nahi hai. Version 1.1.0 mein Claude ke paid/card/login rukay hue 9 naam (Ahrefs, Context7, duplicate context7, Exa, Speko, TikTok for Business, Plaud, Strava, Unsplash) ke muft badal tools add hue. Asal paid service ke andar connect nahi hua; badal alag local/free chaltay hain.",
+  "note": "Perplexity Free plan par Computer mein mazeed connectors/plugins add karna Pro/Max paid gate par rukta hai. Ye registry har aam paid connector category ke liye muft badal batati hai. Ye kisi paid service ke andar ka bypass nahi hai; badal alag se local/free chalta hai. Is file mein koi personal maloomat, email, phone, password ya token nahi hai. Version 1.1.0 mein Claude ke paid/card/login rukay hue 9 naam (Ahrefs, Context7, duplicate context7, Exa, Speko, TikTok for Business, Plaud, Strava, Unsplash) ke muft badal tools add hue. Asal paid service ke andar connect nahi hua; badal alag local/free chaltay hain. Version 1.2.0 mein sab AI (Claude, Claude Code, Kimi, Grok, Gemini, ChatGPT, DeepSeek, Perplexity, Mistral, Copilot, Poe, Character.AI) ki paid/card registry aur budget/social/invoice/unit tools add hue.",
   "paid_gate_reason": "Perplexity apne Computer feature mein connectors/plugins add karne ki sahulat Pro ($20/month) aur Max ($200/month) plans tak mehdood rakhta hai. Free plan par Connect dabane se 'Upgrade to add connectors' dialog aata hai, chaahay teesri service khud muft hi kyun na ho. Ye un ke business model ki gate hai: connector chalane ka compute, maintenance aur support ka kharcha paid plan se nikalta hai.",
-  "version": "1.1.0",
   "paid_services": [
     {
+      "free_alternative_tool": "seo_check",
+      "limitation": "Sirf public page ka basic SEO check; backlinks/keyword database nahi",
       "name": "Ahrefs",
       "what_it_does": "SEO: backlinks, keywords, site audit, rank tracking",
-      "why_paid_or_login": "Paid subscription + account login; connector OAuth bhi account mangta hai",
-      "free_alternative_tool": "seo_check",
-      "limitation": "Sirf public page ka basic SEO check; backlinks/keyword database nahi"
+      "why_paid_or_login": "Paid subscription + account login; connector OAuth bhi account mangta hai"
     },
     {
+      "free_alternative_tool": "docs_search",
+      "limitation": "Sirf apni local markdown/text docs search; online library docs nahi",
       "name": "Context7",
       "what_it_does": "Libraries/frameworks ki taaza docs AI ko deta hai",
-      "why_paid_or_login": "Account login/OAuth; zyada istemal par paid plan",
-      "free_alternative_tool": "docs_search",
-      "limitation": "Sirf apni local markdown/text docs search; online library docs nahi"
+      "why_paid_or_login": "Account login/OAuth; zyada istemal par paid plan"
     },
     {
+      "free_alternative_tool": "docs_search",
+      "limitation": "Duplicate ke liye alag tool nahi, wohi docs_search chalega",
       "name": "context7 (duplicate)",
       "what_it_does": "Context7 ki duplicate entry, wohi docs wala kaam",
-      "why_paid_or_login": "Wohi account login/OAuth rukawat",
-      "free_alternative_tool": "docs_search",
-      "limitation": "Duplicate ke liye alag tool nahi, wohi docs_search chalega"
+      "why_paid_or_login": "Wohi account login/OAuth rukawat"
     },
     {
+      "free_alternative_tool": "web_search + web_fetch",
+      "limitation": "Public search results; Exa ki neural ranking/API features nahi",
       "name": "Exa",
       "what_it_does": "AI web search API, saaf results aur page content",
-      "why_paid_or_login": "API key/account, free credits ke baad paid",
-      "free_alternative_tool": "web_search + web_fetch",
-      "limitation": "Public search results; Exa ki neural ranking/API features nahi"
+      "why_paid_or_login": "API key/account, free credits ke baad paid"
     },
     {
+      "free_alternative_tool": "voice_script_planner",
+      "limitation": "Sirf script/TTS plan; asal voice call ya awaaz nahi banti",
       "name": "Speko",
       "what_it_does": "Voice AI agents, phone par baat karne walay bots",
-      "why_paid_or_login": "Account + paid usage, human verification bhi rukawat bani",
-      "free_alternative_tool": "voice_script_planner",
-      "limitation": "Sirf script/TTS plan; asal voice call ya awaaz nahi banti"
+      "why_paid_or_login": "Account + paid usage, human verification bhi rukawat bani"
     },
     {
+      "free_alternative_tool": "tiktok_ad_planner",
+      "limitation": "Sirf campaign plan/checklist; asal ads account mein kuch nahi chalta",
       "name": "TikTok for Business",
       "what_it_does": "TikTok ads chalana, audience, campaign reports",
-      "why_paid_or_login": "Ads account login + ad budget/card lazmi",
-      "free_alternative_tool": "tiktok_ad_planner",
-      "limitation": "Sirf campaign plan/checklist; asal ads account mein kuch nahi chalta"
+      "why_paid_or_login": "Ads account login + ad budget/card lazmi"
     },
     {
+      "free_alternative_tool": "recording_organizer",
+      "limitation": "Sirf local audio/transcript files organize; device/cloud recording nahi",
       "name": "Plaud",
       "what_it_does": "Plaud device ki recordings, transcription, summaries",
-      "why_paid_or_login": "Plaud device + account lazmi, device linked na ho to connect nahi hota",
-      "free_alternative_tool": "recording_organizer",
-      "limitation": "Sirf local audio/transcript files organize; device/cloud recording nahi"
+      "why_paid_or_login": "Plaud device + account lazmi, device linked na ho to connect nahi hota"
     },
     {
+      "free_alternative_tool": "fitness_log_add + fitness_summary",
+      "limitation": "Sirf local activity log/summary; GPS, segments, social nahi",
       "name": "Strava",
       "what_it_does": "Running/cycling GPS tracking, segments, social feed",
-      "why_paid_or_login": "Account login, kuch features subscription par; connector rollout bhi rukawat raha",
-      "free_alternative_tool": "fitness_log_add + fitness_summary",
-      "limitation": "Sirf local activity log/summary; GPS, segments, social nahi"
+      "why_paid_or_login": "Account login, kuch features subscription par; connector rollout bhi rukawat raha"
     },
     {
+      "free_alternative_tool": "image_search + local_image_search",
+      "limitation": "Openverse/Wikimedia open-licensed tasveerein; license har tasveer ka check karna hai",
       "name": "Unsplash",
       "what_it_does": "Muft stock tasveerein search/download, API bhi hai",
-      "why_paid_or_login": "Connector ka MCP server error aaya; API ke liye account/key chahiye",
-      "free_alternative_tool": "image_search + local_image_search",
-      "limitation": "Openverse/Wikimedia open-licensed tasveerein; license har tasveer ka check karna hai"
+      "why_paid_or_login": "Connector ka MCP server error aaya; API ke liye account/key chahiye"
     }
-  ]
+  ],
+  "version": "1.2.0"
 }
