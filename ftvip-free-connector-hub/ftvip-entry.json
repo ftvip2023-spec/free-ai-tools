@@ -1,1 +1,45 @@
-{"github":"https://github.com/ftvip2023-spec/free-ai-tools/tree/main/ftvip-free-connector-hub","id":"ftvip-free-connector-hub","install":{"args":["hub.py"],"command":"python3","transport":"mcp-stdio"},"name":"FTVIP Free Connector Hub","note":"Perplexity ke andar paid gate bypass nahi hua; ye muft badal alag se local chalta hai. FTVIP App ke Paid Check / Muft Badal section mein ye entry add ki ja sakti hai.","paid":false,"price":"free (MIT)","replaces":"Perplexity Computer paid connector gate (Pro $20/month / Max $200/month) ke aam connector kaam","status":"ready-local","tools":["task_add","task_list","task_done","note_add","note_search","calculate","datetime_now","date_add","date_diff","text_stats","slugify","summarize","web_fetch","web_search","registry","agents_list"],"type":"mcp-connector-hub"}
+{
+  "github": "https://github.com/ftvip2023-spec/free-ai-tools/tree/main/ftvip-free-connector-hub",
+  "id": "ftvip-free-connector-hub",
+  "install": {
+    "args": [
+      "hub.py"
+    ],
+    "command": "python3",
+    "transport": "mcp-stdio"
+  },
+  "name": "FTVIP Free Connector Hub",
+  "note": "Asal paid service ke andar connect nahi hua; ye muft badal alag se local chalta hai. FTVIP App ke Paid Check / Muft Badal section mein ye entry add ki ja sakti hai.",
+  "paid": false,
+  "price": "free (MIT)",
+  "replaces": "Perplexity paid connector gate + Claude ke paid/card/login rukay hue Ahrefs, Context7, Exa, Speko, TikTok for Business, Plaud, Strava, Unsplash ke aam kaam",
+  "status": "ready-local",
+  "tools": [
+    "task_add",
+    "task_list",
+    "task_done",
+    "note_add",
+    "note_search",
+    "calculate",
+    "datetime_now",
+    "date_add",
+    "date_diff",
+    "text_stats",
+    "slugify",
+    "summarize",
+    "web_fetch",
+    "web_search",
+    "registry",
+    "agents_list",
+    "seo_check",
+    "docs_search",
+    "voice_script_planner",
+    "tiktok_ad_planner",
+    "recording_organizer",
+    "fitness_log_add",
+    "fitness_summary",
+    "image_search",
+    "local_image_search"
+  ],
+  "type": "mcp-connector-hub"
+}

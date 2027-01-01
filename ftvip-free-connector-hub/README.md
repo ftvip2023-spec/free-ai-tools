@@ -15,7 +15,28 @@ compute, maintenance aur support ka kharcha paid plan se nikalta hai.
 connector walay kaam **alag se, local aur muft** deta hai, taake paisay diye
 baghair kaam ho jaye. Sab ke liye free hai, MIT license ke saath.
 
-## Kya milta hai (16 tools, baghair key/account)
+## Paid/card/login walay naam aur un ke muft badal (v1.1.0)
+
+Usool: jo cheez paisay/card/login mangay, pehle dekho woh kis kaam ke liye
+hai aur kya kya kar sakti hai, phir wohi kaam karne wala muft badal banao,
+test karo, apne paas add karo aur sab ke liye free chhor do. Paisay/card
+bilkul nahi.
+
+| Paid naam | Kya karta hai | Paisay/login kyun | Muft badal tool | Had |
+|---|---|---|---|---|
+| Ahrefs | SEO backlinks, keywords, site audit | Paid subscription + account | `seo_check` | Sirf public page basic SEO; backlink data nahi |
+| Context7 (+ duplicate) | Library docs AI ko deta hai | Account login/OAuth | `docs_search` | Sirf local docs search |
+| Exa | AI web search API | API key, credits ke baad paid | `web_search` + `web_fetch` | Public results; neural ranking nahi |
+| Speko | Voice AI phone agents | Account + paid usage | `voice_script_planner` | Sirf script plan; asal call/awaaz nahi |
+| TikTok for Business | TikTok ads aur reports | Ads account + budget/card | `tiktok_ad_planner` | Sirf plan/checklist; ads nahi chaltay |
+| Plaud | Device recordings, transcription | Plaud device + account lazmi | `recording_organizer` | Sirf local files; device/cloud nahi |
+| Strava | GPS fitness tracking, social | Account, kuch features subscription | `fitness_log_add` + `fitness_summary` | Sirf local log; GPS/social nahi |
+| Unsplash | Stock tasveerein, API | API account/key; connector server error | `image_search` + `local_image_search` | Open-licensed tasveerein; license check karo |
+
+**Saaf baat dobara:** in asal paid services ke andar connect **nahi** hua.
+Muft badal alag se local/free chaltay hain, upar wali had ke saath.
+
+## Kya milta hai (25 tools, baghair key/account)
 
 | Tool | Kaam |
 |---|---|
@@ -26,8 +47,16 @@ baghair kaam ho jaye. Sab ke liye free hai, MIT license ke saath.
 | `text_stats` / `slugify` / `summarize` | Text gintee, slug, local extractive summary |
 | `web_fetch` | Public web page ka saaf text, baghair API key |
 | `web_search` | Web search (DuckDuckGo public HTML), baghair key/account |
-| `registry` | Paid connector categories aur un ke free badal (`registry.json`) |
+| `registry` | Paid connector categories, paid services aur un ke free badal (`registry.json`) |
 | `agents_list` | Claude Code agents registry ki gintee/naam (sirf registry; agents ka chalna Claude Code sign-in/plan par hai) |
+| `seo_check` | Ahrefs badal: title/meta/headings/links/images/robots/sitemap check |
+| `docs_search` | Context7 badal: local folder ki markdown/text docs search |
+| `voice_script_planner` | Speko badal: voice script chunks, waqt andaza, checklist |
+| `tiktok_ad_planner` | TikTok badal: budget split, campaign structure, creative checklist |
+| `recording_organizer` | Plaud badal: local audio/transcript files ki list aur jori |
+| `fitness_log_add` / `fitness_summary` | Strava badal: local fitness log aur summary |
+| `image_search` | Unsplash badal: Openverse/Wikimedia open tasveerein, baghair key |
+| `local_image_search` | Unsplash badal offline: apni image library filename search |
 
 ## Chalana
 

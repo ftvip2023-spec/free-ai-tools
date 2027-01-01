@@ -37,6 +37,9 @@ def db():
                  "created TEXT)")
     conn.execute("CREATE TABLE IF NOT EXISTS notes "
                  "(id INTEGER PRIMARY KEY, title TEXT, body TEXT, created TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS fitness "
+                 "(id INTEGER PRIMARY KEY, activity TEXT, minutes REAL, "
+                 "distance_km REAL, day TEXT, created TEXT)")
     return conn
 
 
@@ -176,10 +179,41 @@ def web_fetch(url):
     return {"url": url, "text": text[:8000]}
 
 
+def _bing_search(query, max_results):
+    url = "https://www.bing.com/search?q=" + urllib.parse.quote(query)
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) "
+                                    "AppleWebKit/537.36"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        page = resp.read(600_000).decode("utf-8", errors="replace")
+    results = []
+    for block in re.findall(r'(?is)<li class="b_algo".*?</li>', page):
+        m = re.search(r'(?is)<h2[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',
+                      block)
+        if not m:
+            continue
+        snip = re.search(r"(?is)<p[^>]*>(.*?)</p>", block)
+        results.append({
+            "title": _clean_text(m.group(2)),
+            "url": html.unescape(m.group(1)),
+            "snippet": _clean_text(snip.group(1))[:300] if snip else ""})
+        if len(results) >= int(max_results):
+            break
+    return results
+
+
 def web_search(query, max_results=5):
-    """DuckDuckGo ka public HTML raasta — koi key/account nahi chahiye."""
+    """Public HTML search — koi key/account nahi. Pehle DuckDuckGo Lite,
+    khaali/block ho to Bing public results fallback."""
     url = "https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote(query)
-    page = _fetch(url)
+    try:
+        page = _fetch(url)
+    except Exception:
+        page = ""
+    snippets = [html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+                for s in re.findall(
+                    r'class=[\'"]result-snippet[\'"][^>]*>(.*?)</td>',
+                    page, flags=re.S)]
     results = []
     for m in re.finditer(
             r'<a[^>]*href="([^"]+)"[^>]*class=[\'"]result-link[\'"][^>]*>(.*?)</a>',
@@ -188,10 +222,327 @@ def web_search(query, max_results=5):
         if "uddg=" in link:
             link = urllib.parse.unquote(link.split("uddg=", 1)[1].split("&")[0])
         title = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
-        results.append({"title": title, "url": link})
+        idx = len(results)
+        results.append({"title": title, "url": link,
+                        "snippet": snippets[idx] if idx < len(snippets) else ""})
         if len(results) >= int(max_results):
             break
-    return {"query": query, "results": results}
+    source = "DuckDuckGo Lite"
+    if not results:
+        try:
+            results = _bing_search(query, max_results)
+            source = "Bing public results"
+        except Exception:
+            results = []
+    return {"query": query, "count": len(results), "source": source,
+            "results": results,
+            "note": "Exa jaisi paid search API ka muft badal: public web search, "
+                    "baghair key/account. Asal Exa ke andar connect nahi hua."}
+
+
+# ---------- paid services ke muft badal ----------
+def _clean_text(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", " ", fragment)).strip()
+
+
+def seo_check(url):
+    """Ahrefs badal: public page ka basic SEO check, baghair account/key.
+    Backlinks/keyword database Ahrefs ki paid cheez hai, ye us ka dawa nahi."""
+    if not url.startswith(("http://", "https://")):
+        raise ValueError("Sirf http/https URL allowed hai")
+    page = _fetch(url)
+    title_m = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
+    title = _clean_text(title_m.group(1)) if title_m else ""
+    desc_m = re.search(
+        r'(?is)<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)', page) \
+        or re.search(
+        r'(?is)<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description["\']', page)
+    description = html.unescape(desc_m.group(1)).strip() if desc_m else ""
+    headings = {}
+    for level in (1, 2, 3):
+        found = re.findall(rf"(?is)<h{level}[^>]*>(.*?)</h{level}>", page)
+        headings[f"h{level}"] = [_clean_text(h)[:120] for h in found[:10]]
+        headings[f"h{level}_count"] = len(found)
+    links = re.findall(r'(?is)<a[^>]+href=["\']([^"\']+)', page)
+    host = urllib.parse.urlparse(url).netloc
+    internal = sum(1 for l in links
+                   if l.startswith("/") or urllib.parse.urlparse(l).netloc == host)
+    images = re.findall(r"(?is)<img\b[^>]*>", page)
+    missing_alt = sum(1 for i in images if not re.search(r'alt=["\'][^"\']+', i))
+    base = f"{urllib.parse.urlparse(url).scheme}://{host}"
+    checks = {}
+    for name in ("robots.txt", "sitemap.xml"):
+        try:
+            body = _fetch(f"{base}/{name}", limit=20_000)
+            checks[name] = {"present": bool(body.strip()), "bytes": len(body)}
+        except Exception as exc:  # noqa: BLE001
+            checks[name] = {"present": False, "error": str(exc)[:120]}
+    issues = []
+    if not title:
+        issues.append("Title tag missing hai")
+    elif len(title) > 60:
+        issues.append("Title 60 characters se lamba hai")
+    if not description:
+        issues.append("Meta description missing hai")
+    if headings["h1_count"] != 1:
+        issues.append(f"H1 count {headings['h1_count']} hai, aam tor par 1 hona chahiye")
+    if missing_alt:
+        issues.append(f"{missing_alt} images par alt text missing hai")
+    if not checks["robots.txt"]["present"]:
+        issues.append("robots.txt nahi mila")
+    if not checks["sitemap.xml"]["present"]:
+        issues.append("sitemap.xml nahi mila")
+    return {"url": url, "title": title, "title_length": len(title),
+            "meta_description": description,
+            "meta_description_length": len(description),
+            "headings": headings,
+            "links": {"total": len(links), "internal": internal,
+                      "external": len(links) - internal},
+            "images": {"total": len(images), "missing_alt": missing_alt},
+            "site_files": checks, "issues": issues,
+            "note": "Ahrefs ka muft badal sirf public page SEO check hai; "
+                    "backlinks/keyword data is mein nahi."}
+
+
+def docs_search(folder, query, max_results=10):
+    """Context7 badal: local folder ki markdown/text docs mein search."""
+    root = os.path.abspath(os.path.expanduser(str(folder)))
+    if not os.path.isdir(root):
+        raise ValueError("Folder nahi mila")
+    needle = str(query).lower()
+    results, scanned = [], 0
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".")
+                       and d not in ("node_modules", "__pycache__")]
+        for name in sorted(filenames):
+            if not name.lower().endswith((".md", ".txt", ".rst")):
+                continue
+            path = os.path.join(dirpath, name)
+            scanned += 1
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    for lineno, line in enumerate(fh, 1):
+                        if needle in line.lower():
+                            results.append({
+                                "file": os.path.relpath(path, root),
+                                "line": lineno,
+                                "snippet": line.strip()[:200]})
+                            if len(results) >= int(max_results):
+                                return {"folder": root, "query": query,
+                                        "files_scanned": scanned,
+                                        "results": results}
+            except OSError:
+                continue
+    return {"folder": root, "query": query, "files_scanned": scanned,
+            "results": results,
+            "note": "Context7 ka muft badal: apni local docs search, "
+                    "online library docs ka dawa nahi."}
+
+
+def voice_script_planner(text, language="Roman Urdu", words_per_minute=130):
+    """Speko badal: voice/TTS ke liye script plan. Asal call/awaaz nahi banti."""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    if not sentences:
+        sentences = [text.strip()] if text.strip() else []
+    wpm = max(60, min(220, int(words_per_minute)))
+    chunks, current = [], []
+    for sentence in sentences:
+        current.append(sentence)
+        if len(" ".join(current).split()) >= 35:
+            chunks.append(" ".join(current))
+            current = []
+    if current:
+        chunks.append(" ".join(current))
+    words = len(text.split())
+    return {"language": language, "words": words,
+            "estimated_seconds": round(words / wpm * 60, 1),
+            "words_per_minute": wpm,
+            "chunks": [{"part": i + 1, "text": c,
+                        "pause_after_seconds": 0.6 if i < len(chunks) - 1 else 0}
+                       for i, c in enumerate(chunks)],
+            "checklist": ["Har chunk saaf aur aahista parho",
+                          "Numbers aur naam pehle check karo",
+                          "Background shor band karo",
+                          "Recording ke baad sun kar ghalti theek karo"],
+            "note": "Speko ka muft badal sirf script plan hai; asal voice "
+                    "call ya TTS awaaz is tool se nahi banti."}
+
+
+def tiktok_ad_planner(product, budget=0, objective="sales", days=7):
+    """TikTok for Business badal: ad plan/checklist. Asal ads account nahi."""
+    total = float(budget or 0)
+    days = max(1, int(days))
+    split = {"testing_creative": 0.4, "winner_scaling": 0.45,
+             "retargeting": 0.15}
+    return {"product": product, "objective": objective, "days": days,
+            "total_budget": total,
+            "daily_budget": round(total / days, 2) if total else 0,
+            "budget_split": {k: round(total * v, 2) for k, v in split.items()},
+            "campaign_structure": [
+                "1 campaign, 3 ad groups (alag audience/interest)",
+                "Har ad group mein 3 short videos (hook pehle 2 second)",
+                "2 din baad kamzor video band, jeetne wali par budget barhao"],
+            "creative_checklist": [
+                "Pehle 2 second mein masla ya faida saaf dikhao",
+                "Asal product istemal hota dikhao, jhoota dawa nahi",
+                "Captions lazmi, awaaz baghair bhi samajh aaye",
+                "Aakhir mein ek saaf action: message, call ya order",
+                "Rate/stock wohi likho jo asal mein de sakte ho"],
+            "note": "TikTok for Business ka muft badal sirf planner hai; "
+                    "asal ads account mein campaign nahi chalta."}
+
+
+_AUDIO_EXT = (".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac")
+_TEXT_EXT = (".txt", ".md", ".srt", ".vtt")
+
+
+def recording_organizer(folder):
+    """Plaud badal: local recordings/transcripts ki list aur jori check."""
+    root = os.path.abspath(os.path.expanduser(str(folder)))
+    if not os.path.isdir(root):
+        raise ValueError("Folder nahi mila")
+    audio, transcripts = [], {}
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        for name in sorted(filenames):
+            path = os.path.join(dirpath, name)
+            stem, ext = os.path.splitext(name)
+            ext = ext.lower()
+            try:
+                stat = os.stat(path)
+            except OSError:
+                continue
+            item = {"file": os.path.relpath(path, root),
+                    "size_bytes": stat.st_size,
+                    "modified": dt.datetime.fromtimestamp(
+                        stat.st_mtime).isoformat(timespec="seconds")}
+            if ext in _AUDIO_EXT:
+                audio.append({**item, "_stem": stem.lower()})
+            elif ext in _TEXT_EXT:
+                transcripts[stem.lower()] = item
+    recordings = []
+    for item in audio:
+        stem = item.pop("_stem")
+        recordings.append({**item,
+                           "transcript": transcripts.get(stem, {}).get("file"),
+                           "has_transcript": stem in transcripts})
+    return {"folder": root, "recordings": recordings,
+            "counts": {"audio": len(recordings),
+                       "with_transcript": sum(r["has_transcript"]
+                                              for r in recordings),
+                       "transcripts": len(transcripts)},
+            "note": "Plaud ka muft badal sirf local file organizer hai; "
+                    "Plaud device ya us ki cloud recording ka dawa nahi."}
+
+
+def fitness_log_add(activity, minutes, distance_km=0, day=""):
+    """Strava badal: local fitness activity log."""
+    day = day or dt.date.today().isoformat()
+    dt.date.fromisoformat(day)  # ghalat date par error
+    conn = db()
+    cur = conn.execute(
+        "INSERT INTO fitness(activity, minutes, distance_km, day, created) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (activity, float(minutes), float(distance_km or 0), day, now_iso()))
+    conn.commit()
+    return {"id": cur.lastrowid, "activity": activity,
+            "minutes": float(minutes), "distance_km": float(distance_km or 0),
+            "day": day}
+
+
+def fitness_summary(days=30):
+    """Strava badal: local fitness summary, GPS/social dawa nahi."""
+    since = (dt.date.today() - dt.timedelta(days=int(days))).isoformat()
+    conn = db()
+    rows = conn.execute(
+        "SELECT activity, COUNT(*), SUM(minutes), SUM(distance_km) "
+        "FROM fitness WHERE day >= ? GROUP BY activity ORDER BY activity",
+        (since,)).fetchall()
+    by_activity = [{"activity": r[0], "sessions": r[1],
+                    "minutes": r[2] or 0, "distance_km": r[3] or 0}
+                   for r in rows]
+    return {"since": since, "days": int(days),
+            "total_sessions": sum(r["sessions"] for r in by_activity),
+            "total_minutes": sum(r["minutes"] for r in by_activity),
+            "total_distance_km": sum(r["distance_km"] for r in by_activity),
+            "by_activity": by_activity,
+            "note": "Strava ka muft badal sirf local log hai; GPS tracking, "
+                    "segments aur social feed is mein nahi."}
+
+
+def image_search(query, max_results=5):
+    """Unsplash badal: Openverse public API, baghair key (rate limit ho sakti hai)."""
+    url = ("https://api.openverse.org/v1/images/?q="
+           + urllib.parse.quote(query)
+           + f"&page_size={max(1, min(20, int(max_results)))}"
+           + "&license_type=all")
+    try:
+        data = json.loads(_fetch(url, limit=500_000))
+    except Exception as exc:  # noqa: BLE001
+        # Openverse anonymous rate-limit par Wikimedia Commons fallback
+        try:
+            params = urllib.parse.urlencode({
+                "action": "query", "format": "json", "generator": "search",
+                "gsrsearch": query, "gsrnamespace": 6,
+                "gsrlimit": max(1, min(20, int(max_results))),
+                "prop": "imageinfo", "iiprop": "url|extmetadata"})
+            wiki_url = "https://commons.wikimedia.org/w/api.php?" + params
+            wiki = json.loads(_fetch(wiki_url, limit=500_000))
+            if "error" in wiki:  # search busy ho to ek dafa dobara
+                import time
+                time.sleep(2)
+                wiki = json.loads(_fetch(wiki_url, limit=500_000))
+            results = []
+            for page in wiki.get("query", {}).get("pages", {}).values():
+                info = (page.get("imageinfo") or [{}])[0]
+                meta = info.get("extmetadata", {})
+                results.append({
+                    "title": page.get("title", ""),
+                    "url": info.get("url", ""),
+                    "landing_page": info.get("descriptionurl", ""),
+                    "license": (meta.get("LicenseShortName", {})
+                                .get("value", "")),
+                    "creator": _clean_text(
+                        meta.get("Artist", {}).get("value", ""))})
+            return {"query": query, "count": len(results),
+                    "source": "Wikimedia Commons", "results": results,
+                    "note": "Unsplash ka muft badal open-licensed tasveerein "
+                            "hain; license istemal se pehle check karo."}
+        except Exception:
+            return {"query": query, "results": [],
+                    "error": str(exc)[:160],
+                    "note": "Open image raasta abhi nahi chala; "
+                            "local_image_search istemal karo."}
+    results = [{"title": r.get("title") or "",
+                "url": r.get("url") or "",
+                "landing_page": r.get("foreign_landing_url") or "",
+                "license": r.get("license") or "",
+                "creator": r.get("creator") or ""}
+               for r in data.get("results", [])]
+    return {"query": query, "count": len(results), "results": results,
+            "note": "Unsplash ka muft badal Openverse ki open-licensed "
+                    "tasveerein hain; har tasveer ka license istemal se "
+                    "pehle check karo."}
+
+
+def local_image_search(folder, query=""):
+    """Unsplash badal (offline): apni local image library filename search."""
+    root = os.path.abspath(os.path.expanduser(str(folder)))
+    if not os.path.isdir(root):
+        raise ValueError("Folder nahi mila")
+    needle = str(query).lower()
+    exts = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".svg")
+    results = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        for name in sorted(filenames):
+            if name.lower().endswith(exts) and needle in name.lower():
+                path = os.path.join(dirpath, name)
+                results.append({"file": os.path.relpath(path, root),
+                                "size_bytes": os.path.getsize(path)})
+                if len(results) >= 50:
+                    return {"folder": root, "query": query, "results": results}
+    return {"folder": root, "query": query, "results": results}
 
 
 # ---------- registry / agents ----------
@@ -228,6 +579,25 @@ TOOLS = {
     "web_search": (web_search, "Web search, baghair key/account", ["query"]),
     "registry": (registry, "Paid connector categories aur un ke free badal", []),
     "agents_list": (agents_list, "Claude Code agents registry gintee/naam", []),
+    "seo_check": (seo_check, "Ahrefs badal: public page SEO check", ["url"]),
+    "docs_search": (docs_search, "Context7 badal: local docs search",
+                    ["folder", "query"]),
+    "voice_script_planner": (voice_script_planner,
+                             "Speko badal: voice script/TTS plan", ["text"]),
+    "tiktok_ad_planner": (tiktok_ad_planner,
+                          "TikTok for Business badal: ad campaign planner",
+                          ["product"]),
+    "recording_organizer": (recording_organizer,
+                            "Plaud badal: local recording/transcript organizer",
+                            ["folder"]),
+    "fitness_log_add": (fitness_log_add, "Strava badal: fitness log add",
+                        ["activity", "minutes"]),
+    "fitness_summary": (fitness_summary, "Strava badal: fitness summary", []),
+    "image_search": (image_search, "Unsplash badal: open image search",
+                     ["query"]),
+    "local_image_search": (local_image_search,
+                           "Unsplash badal: local image library search",
+                           ["folder"]),
 }
 
 
@@ -254,7 +624,7 @@ def serve_mcp():
                 result = {"protocolVersion": "2024-11-05",
                           "capabilities": {"tools": {}},
                           "serverInfo": {"name": "ftvip-free-connector-hub",
-                                         "version": "1.0.0"}}
+                                         "version": "1.1.0"}}
             elif method == "tools/list":
                 result = {"tools": [
                     {"name": n, "description": d,

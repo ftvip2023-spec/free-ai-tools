@@ -1,1 +1,199 @@
-{"categories":[{"category":"Tasks / To-do","cost":"free","free_alternative":"Is hub ka task_add/task_list/task_done (local SQLite)","paid_examples":["TickTick Pro","Todoist Pro"]},{"category":"Notes / Knowledge","cost":"free","free_alternative":"Is hub ka note_add/note_search (local SQLite)","paid_examples":["Notion Plus","Evernote Personal"]},{"category":"Calculator / Math","cost":"free","free_alternative":"Is hub ka calculate (safe AST, eval nahi)","paid_examples":["WolframAlpha Pro"]},{"category":"Date / Time / Calendar math","cost":"free","free_alternative":"Is hub ka datetime_now/date_add/date_diff","paid_examples":["Calendly paid tiers"]},{"category":"Text tools / Summary","cost":"free","free_alternative":"Is hub ka text_stats/slugify/summarize (extractive, local)","paid_examples":["Grammarly Premium","QuillBot Premium"]},{"category":"Web fetch / page reader","cost":"free","free_alternative":"Is hub ka web_fetch (public page, baghair key) ya trafilatura (Apache-2.0)","paid_examples":["Firecrawl","Tavily Extract"]},{"category":"Web search","cost":"free","free_alternative":"Is hub ka web_search (DuckDuckGo public HTML, baghair key) ya ddgs (MIT)","paid_examples":["Exa","Tavily Search","Brave Search API paid"]},{"category":"Meeting notes / transcription","cost":"free","free_alternative":"whisper.cpp (MIT, local Urdu/English transcription)","paid_examples":["Granola paid","Otter Pro","Fireflies Pro"]},{"category":"Email marketing / CRM","cost":"free","free_alternative":"EspoCRM / SuiteCRM (GPL/AGPL, self-host) ya local list","paid_examples":["Mailchimp paid","HubSpot paid tiers"]},{"category":"Automation / workflows","cost":"free","free_alternative":"n8n (fair-code, self-host)","paid_examples":["Zapier paid","Make paid"]},{"category":"Support desk / tickets","cost":"free","free_alternative":"free-ai-tools repo ka support_desk.py (local, MIT)","paid_examples":["Freshdesk paid","Zendesk paid"]},{"category":"Booking / scheduling","cost":"free","free_alternative":"free-ai-tools repo ka ftvip-booking (local, MIT)","paid_examples":["Arketa","Calendly paid"]},{"category":"Social scheduling","cost":"free","free_alternative":"Postiz (open-source, self-host) ya platform ka apna Studio","paid_examples":["Hootsuite","Buffer paid"]},{"category":"AI agents registry","cost":"free","free_alternative":"Is hub ka agents_list + GitHub ke muft MIT Claude Code subagents (chalna Claude Code sign-in/plan par hai)","paid_examples":["Paid agent marketplaces"]}],"license":"MIT","name":"FTVIP Free Connector Registry","note":"Perplexity Free plan par Computer mein mazeed connectors/plugins add karna Pro/Max paid gate par rukta hai. Ye registry har aam paid connector category ke liye muft badal batati hai. Ye kisi paid service ke andar ka bypass nahi hai; badal alag se local/free chalta hai. Is file mein koi personal maloomat, email, phone, password ya token nahi hai.","paid_gate_reason":"Perplexity apne Computer feature mein connectors/plugins add karne ki sahulat Pro ($20/month) aur Max ($200/month) plans tak mehdood rakhta hai. Free plan par Connect dabane se 'Upgrade to add connectors' dialog aata hai, chaahay teesri service khud muft hi kyun na ho. Ye un ke business model ki gate hai: connector chalane ka compute, maintenance aur support ka kharcha paid plan se nikalta hai.","version":"1.0.0"}
+{
+  "categories": [
+    {
+      "category": "Tasks / To-do",
+      "cost": "free",
+      "free_alternative": "Is hub ka task_add/task_list/task_done (local SQLite)",
+      "paid_examples": [
+        "TickTick Pro",
+        "Todoist Pro"
+      ]
+    },
+    {
+      "category": "Notes / Knowledge",
+      "cost": "free",
+      "free_alternative": "Is hub ka note_add/note_search (local SQLite)",
+      "paid_examples": [
+        "Notion Plus",
+        "Evernote Personal"
+      ]
+    },
+    {
+      "category": "Calculator / Math",
+      "cost": "free",
+      "free_alternative": "Is hub ka calculate (safe AST, eval nahi)",
+      "paid_examples": [
+        "WolframAlpha Pro"
+      ]
+    },
+    {
+      "category": "Date / Time / Calendar math",
+      "cost": "free",
+      "free_alternative": "Is hub ka datetime_now/date_add/date_diff",
+      "paid_examples": [
+        "Calendly paid tiers"
+      ]
+    },
+    {
+      "category": "Text tools / Summary",
+      "cost": "free",
+      "free_alternative": "Is hub ka text_stats/slugify/summarize (extractive, local)",
+      "paid_examples": [
+        "Grammarly Premium",
+        "QuillBot Premium"
+      ]
+    },
+    {
+      "category": "Web fetch / page reader",
+      "cost": "free",
+      "free_alternative": "Is hub ka web_fetch (public page, baghair key) ya trafilatura (Apache-2.0)",
+      "paid_examples": [
+        "Firecrawl",
+        "Tavily Extract"
+      ]
+    },
+    {
+      "category": "Web search",
+      "cost": "free",
+      "free_alternative": "Is hub ka web_search (DuckDuckGo public HTML, baghair key) ya ddgs (MIT)",
+      "paid_examples": [
+        "Exa",
+        "Tavily Search",
+        "Brave Search API paid"
+      ]
+    },
+    {
+      "category": "Meeting notes / transcription",
+      "cost": "free",
+      "free_alternative": "whisper.cpp (MIT, local Urdu/English transcription)",
+      "paid_examples": [
+        "Granola paid",
+        "Otter Pro",
+        "Fireflies Pro"
+      ]
+    },
+    {
+      "category": "Email marketing / CRM",
+      "cost": "free",
+      "free_alternative": "EspoCRM / SuiteCRM (GPL/AGPL, self-host) ya local list",
+      "paid_examples": [
+        "Mailchimp paid",
+        "HubSpot paid tiers"
+      ]
+    },
+    {
+      "category": "Automation / workflows",
+      "cost": "free",
+      "free_alternative": "n8n (fair-code, self-host)",
+      "paid_examples": [
+        "Zapier paid",
+        "Make paid"
+      ]
+    },
+    {
+      "category": "Support desk / tickets",
+      "cost": "free",
+      "free_alternative": "free-ai-tools repo ka support_desk.py (local, MIT)",
+      "paid_examples": [
+        "Freshdesk paid",
+        "Zendesk paid"
+      ]
+    },
+    {
+      "category": "Booking / scheduling",
+      "cost": "free",
+      "free_alternative": "free-ai-tools repo ka ftvip-booking (local, MIT)",
+      "paid_examples": [
+        "Arketa",
+        "Calendly paid"
+      ]
+    },
+    {
+      "category": "Social scheduling",
+      "cost": "free",
+      "free_alternative": "Postiz (open-source, self-host) ya platform ka apna Studio",
+      "paid_examples": [
+        "Hootsuite",
+        "Buffer paid"
+      ]
+    },
+    {
+      "category": "AI agents registry",
+      "cost": "free",
+      "free_alternative": "Is hub ka agents_list + GitHub ke muft MIT Claude Code subagents (chalna Claude Code sign-in/plan par hai)",
+      "paid_examples": [
+        "Paid agent marketplaces"
+      ]
+    }
+  ],
+  "license": "MIT",
+  "name": "FTVIP Free Connector Registry",
+  "note": "Perplexity Free plan par Computer mein mazeed connectors/plugins add karna Pro/Max paid gate par rukta hai. Ye registry har aam paid connector category ke liye muft badal batati hai. Ye kisi paid service ke andar ka bypass nahi hai; badal alag se local/free chalta hai. Is file mein koi personal maloomat, email, phone, password ya token nahi hai. Version 1.1.0 mein Claude ke paid/card/login rukay hue 9 naam (Ahrefs, Context7, duplicate context7, Exa, Speko, TikTok for Business, Plaud, Strava, Unsplash) ke muft badal tools add hue. Asal paid service ke andar connect nahi hua; badal alag local/free chaltay hain.",
+  "paid_gate_reason": "Perplexity apne Computer feature mein connectors/plugins add karne ki sahulat Pro ($20/month) aur Max ($200/month) plans tak mehdood rakhta hai. Free plan par Connect dabane se 'Upgrade to add connectors' dialog aata hai, chaahay teesri service khud muft hi kyun na ho. Ye un ke business model ki gate hai: connector chalane ka compute, maintenance aur support ka kharcha paid plan se nikalta hai.",
+  "version": "1.1.0",
+  "paid_services": [
+    {
+      "name": "Ahrefs",
+      "what_it_does": "SEO: backlinks, keywords, site audit, rank tracking",
+      "why_paid_or_login": "Paid subscription + account login; connector OAuth bhi account mangta hai",
+      "free_alternative_tool": "seo_check",
+      "limitation": "Sirf public page ka basic SEO check; backlinks/keyword database nahi"
+    },
+    {
+      "name": "Context7",
+      "what_it_does": "Libraries/frameworks ki taaza docs AI ko deta hai",
+      "why_paid_or_login": "Account login/OAuth; zyada istemal par paid plan",
+      "free_alternative_tool": "docs_search",
+      "limitation": "Sirf apni local markdown/text docs search; online library docs nahi"
+    },
+    {
+      "name": "context7 (duplicate)",
+      "what_it_does": "Context7 ki duplicate entry, wohi docs wala kaam",
+      "why_paid_or_login": "Wohi account login/OAuth rukawat",
+      "free_alternative_tool": "docs_search",
+      "limitation": "Duplicate ke liye alag tool nahi, wohi docs_search chalega"
+    },
+    {
+      "name": "Exa",
+      "what_it_does": "AI web search API, saaf results aur page content",
+      "why_paid_or_login": "API key/account, free credits ke baad paid",
+      "free_alternative_tool": "web_search + web_fetch",
+      "limitation": "Public search results; Exa ki neural ranking/API features nahi"
+    },
+    {
+      "name": "Speko",
+      "what_it_does": "Voice AI agents, phone par baat karne walay bots",
+      "why_paid_or_login": "Account + paid usage, human verification bhi rukawat bani",
+      "free_alternative_tool": "voice_script_planner",
+      "limitation": "Sirf script/TTS plan; asal voice call ya awaaz nahi banti"
+    },
+    {
+      "name": "TikTok for Business",
+      "what_it_does": "TikTok ads chalana, audience, campaign reports",
+      "why_paid_or_login": "Ads account login + ad budget/card lazmi",
+      "free_alternative_tool": "tiktok_ad_planner",
+      "limitation": "Sirf campaign plan/checklist; asal ads account mein kuch nahi chalta"
+    },
+    {
+      "name": "Plaud",
+      "what_it_does": "Plaud device ki recordings, transcription, summaries",
+      "why_paid_or_login": "Plaud device + account lazmi, device linked na ho to connect nahi hota",
+      "free_alternative_tool": "recording_organizer",
+      "limitation": "Sirf local audio/transcript files organize; device/cloud recording nahi"
+    },
+    {
+      "name": "Strava",
+      "what_it_does": "Running/cycling GPS tracking, segments, social feed",
+      "why_paid_or_login": "Account login, kuch features subscription par; connector rollout bhi rukawat raha",
+      "free_alternative_tool": "fitness_log_add + fitness_summary",
+      "limitation": "Sirf local activity log/summary; GPS, segments, social nahi"
+    },
+    {
+      "name": "Unsplash",
+      "what_it_does": "Muft stock tasveerein search/download, API bhi hai",
+      "why_paid_or_login": "Connector ka MCP server error aaya; API ke liye account/key chahiye",
+      "free_alternative_tool": "image_search + local_image_search",
+      "limitation": "Openverse/Wikimedia open-licensed tasveerein; license har tasveer ka check karna hai"
+    }
+  ]
+}
