@@ -593,6 +593,104 @@ def unit_convert(value, from_unit, to_unit):
     return {"value":v,"from":f,"to":t,"result":round(result,6)}
 
 
+# ---------- Canva badal: design planner + local SVG ----------
+_DESIGN_PRESETS = {
+    "social_post": {"width": 1080, "height": 1080, "label": "Social post (1:1)"},
+    "story": {"width": 1080, "height": 1920, "label": "Story/Reel cover (9:16)"},
+    "poster": {"width": 1240, "height": 1748, "label": "Poster A4 print"},
+    "logo": {"width": 1024, "height": 1024, "label": "Logo square"},
+    "presentation": {"width": 1920, "height": 1080, "label": "Presentation 16:9"},
+    "banner": {"width": 1640, "height": 924, "label": "Banner/cover"},
+}
+_PALETTES = {
+    "professional": ["#0F2A43", "#1B7F79", "#F2B705", "#FFFFFF", "#EAF2F8"],
+    "warm": ["#5C2E0E", "#C96F2B", "#F2C14E", "#FFF7E8", "#2E1A0F"],
+    "fresh": ["#0B3D2E", "#2FA84F", "#B7E4C7", "#FFFFFF", "#F4FFF7"],
+    "bold": ["#111111", "#E63946", "#FFD166", "#FFFFFF", "#F1FAEE"],
+    "calm": ["#243B53", "#627D98", "#BCCCDC", "#FFFFFF", "#F0F4F8"],
+}
+
+def design_planner(title, preset="social_post", mood="professional", subtitle="", call_to_action=""):
+    """Canva badal: design brief, size, palette, layout, export checklist.
+    Account/MFA/paid plan nahi chahiye. Asal Canva connect ka dawa nahi."""
+    p = _DESIGN_PRESETS.get(str(preset).lower())
+    if not p:
+        raise ValueError("Preset ye hain: " + ", ".join(sorted(_DESIGN_PRESETS)))
+    palette = _PALETTES.get(str(mood).lower(), _PALETTES["professional"])
+    w, h = p["width"], p["height"]
+    return {"title": title, "subtitle": subtitle, "call_to_action": call_to_action,
+            "preset": preset, "size": p,
+            "color_palette": {"background": palette[0], "primary": palette[1],
+                              "accent": palette[2], "text": palette[3],
+                              "soft": palette[4]},
+            "text_layout": [
+                {"zone": "top", "content": "Logo/brand chhota, saaf margin ke saath",
+                 "y_percent": 8},
+                {"zone": "center", "content": "Bara title, 2 line se zyada nahi",
+                 "y_percent": 42, "font_size_px": round(w * 0.075)},
+                {"zone": "below_title", "content": "Subtitle ek line mein",
+                 "y_percent": 58, "font_size_px": round(w * 0.032)},
+                {"zone": "bottom", "content": "Call to action button/patti",
+                 "y_percent": 86, "font_size_px": round(w * 0.03)}],
+            "safe_margin_px": round(min(w, h) * 0.06),
+            "export_checklist": [
+                "Title spelling aur number dobara check karo",
+                "Asal tasveer/chehra change nahi karna",
+                "Contrast check: halka text gehre background par",
+                "Social ke liye PNG, print ke liye PDF/SVG",
+                "File naam saaf rakho, final version alag save karo"],
+            "note": "Canva ka muft badal design planner hai; asal Canva/Mistral "
+                    "connect MFA QR par hai, ye tool baghair account design "
+                    "brief aur local SVG bana deta hai."}
+
+def design_svg(title, preset="social_post", mood="professional", subtitle="", call_to_action="", output_path=""):
+    """Canva badal: local SVG design file banao, baghair account."""
+    plan = design_planner(title, preset, mood, subtitle, call_to_action)
+    w, h = plan["size"]["width"], plan["size"]["height"]
+    c = plan["color_palette"]
+    def esc(t):
+        return html.escape(str(t), quote=True)
+    # Title ko 2 line mein toro
+    words = str(title).split()
+    mid = (len(words) + 1) // 2
+    line1, line2 = " ".join(words[:mid]), " ".join(words[mid:])
+    title_fs = round(w * 0.075)
+    sub_fs = round(w * 0.032)
+    cta = ""
+    if call_to_action:
+        cta = (f'<rect x="{w*0.22:.0f}" y="{h*0.82:.0f}" width="{w*0.56:.0f}" '
+               f'height="{h*0.07:.0f}" rx="{h*0.035:.0f}" fill="{c["accent"]}"/>'
+               f'<text x="{w/2:.0f}" y="{h*0.865:.0f}" font-family="Arial, sans-serif" '
+               f'font-size="{round(w*0.03)}" font-weight="bold" fill="{c["background"]}" '
+               f'text-anchor="middle">{esc(call_to_action)}</text>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+           f'viewBox="0 0 {w} {h}">'
+           f'<rect width="{w}" height="{h}" fill="{c["background"]}"/>'
+           f'<rect x="0" y="{h*0.68:.0f}" width="{w}" height="{h*0.02:.0f}" fill="{c["primary"]}"/>'
+           f'<circle cx="{w*0.88:.0f}" cy="{h*0.12:.0f}" r="{min(w,h)*0.09:.0f}" fill="{c["accent"]}" opacity="0.85"/>'
+           f'<text x="{w/2:.0f}" y="{h*0.38:.0f}" font-family="Arial, sans-serif" '
+           f'font-size="{title_fs}" font-weight="bold" fill="{c["text"]}" '
+           f'text-anchor="middle">{esc(line1)}</text>'
+           + (f'<text x="{w/2:.0f}" y="{h*0.38 + title_fs*1.25:.0f}" font-family="Arial, sans-serif" '
+              f'font-size="{title_fs}" font-weight="bold" fill="{c["text"]}" '
+              f'text-anchor="middle">{esc(line2)}</text>' if line2 else "")
+           + (f'<text x="{w/2:.0f}" y="{h*0.60:.0f}" font-family="Arial, sans-serif" '
+              f'font-size="{sub_fs}" fill="{c["soft"]}" text-anchor="middle">{esc(subtitle)}</text>'
+              if subtitle else "")
+           + cta + "</svg>")
+    saved = ""
+    if output_path:
+        path = os.path.abspath(os.path.expanduser(str(output_path)))
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(svg)
+        saved = path
+    return {"preset": preset, "width": w, "height": h, "saved_to": saved,
+            "svg": svg if not saved else "",
+            "note": "Local SVG design ban gaya, baghair Canva account/MFA. "
+                    "Browser mein kholo ya PNG/PDF export ke liye istemal karo."}
+
+
 # ---------- registry / agents ----------
 def registry():
     with open(REGISTRY_PATH, encoding="utf-8") as fh:
@@ -650,6 +748,8 @@ TOOLS = {
     "social_post_planner": (social_post_planner, "Hootsuite badal: social calendar plan", ["topic"]),
     "invoice_calculate": (invoice_calculate, "Xero badal: invoice hisaab", ["items"]),
     "unit_convert": (unit_convert, "Paid converter badal: unit conversion", ["value","from_unit","to_unit"]),
+    "design_planner": (design_planner, "Canva badal: design brief/size/palette/layout/export checklist", ["title"]),
+    "design_svg": (design_svg, "Canva badal: local SVG design file banao", ["title"]),
 }
 
 
@@ -676,7 +776,7 @@ def serve_mcp():
                 result = {"protocolVersion": "2024-11-05",
                           "capabilities": {"tools": {}},
                           "serverInfo": {"name": "ftvip-free-connector-hub",
-                                         "version": "1.2.0"}}
+                                         "version": "1.3.0"}}
             elif method == "tools/list":
                 result = {"tools": [
                     {"name": n, "description": d,

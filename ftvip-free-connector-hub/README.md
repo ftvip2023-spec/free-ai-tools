@@ -116,3 +116,22 @@ wajah, un ka kaam, muft badal tool aur had likhi hai. Naye tools:
 Jahan kisi AI ke andar MCP/custom connector support ho wahan ye hub wahan
 add ho sakta hai; jahan support nahi wahan ye alag local chalta hai. Kisi
 asal paid service ke andar connect honay ya gate bypass ka dawa nahi hai.
+
+## Canva badal (v1.3.0)
+
+Canva account/MFA (authenticator QR) aur kuch paid features mangta hai, aur
+Mistral mein Canva + Canva Custom MCP isi QR par rukay hain. Design ka kaam
+rukay nahi, is liye muft badal add hai:
+
+- `design_planner` — design brief: size presets (social post 1080x1080,
+  story 1080x1920, poster A4, logo 1024x1024, presentation 1920x1080,
+  banner), color palette (professional/warm/fresh/bold/calm), text layout
+  zones aur export checklist.
+- `design_svg` — wohi design local SVG file ki soorat mein bana deta hai,
+  baghair account ke. Browser mein kholo ya PNG/PDF export ke liye istemal
+  karo.
+
+**Saaf had:** ye asal Canva/Mistral connect nahi hai. Canva templates,
+brand kit aur Mistral 51/51 ab bhi MFA QR walay qadam par hain, jo sirf
+account walay ke phone se hota hai. Lekin design ka roz ka kaam is muft
+badal se abhi ho sakta hai. Kul **31 tools**.

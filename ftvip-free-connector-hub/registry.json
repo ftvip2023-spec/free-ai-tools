@@ -400,7 +400,14 @@
       "name": "Unsplash",
       "what_it_does": "Muft stock tasveerein search/download, API bhi hai",
       "why_paid_or_login": "Connector ka MCP server error aaya; API ke liye account/key chahiye"
+    },
+    {
+      "name": "Canva",
+      "what_it_does": "Design banana: social post, story, poster, logo, presentation, brand templates; Mistral mein Canva aur Canva Custom MCP connectors",
+      "why_paid_or_login": "Account login lazmi hai; developer/MCP setup ke liye MFA (authenticator QR) chahiye, kuch features paid plan mein hain",
+      "free_alternative_tool": "design_planner + design_svg",
+      "limit": "Local design brief aur SVG file banta hai; Canva templates, brand kit aur asal Canva/Mistral connect is mein nahi, woh MFA QR par hai"
     }
   ],
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

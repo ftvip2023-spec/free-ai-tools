@@ -20,3 +20,8 @@ Rules:
 - Report in Roman Urdu when the user writes Roman Urdu: done, remaining, blocked with reason.
 - Use FTVIP Free Connector Hub MCP tools when available.
 - Skip koi kaam nahi: jo na ho sakay us ki wajah aur muft badal batao.
+
+Canva badal update (v1.3.0):
+- FTVIP Free Connector Hub ke `design_planner` tool se design brief banao: size presets (social post, story, poster, logo, presentation), color palette, text layout, export checklist.
+- `design_svg` tool se local SVG design file banao, baghair Canva account/MFA ke.
+- Asal Canva/Mistral connect MFA QR par hai; us ka jhoota dawa nahi karna, lekin design ka kaam muft badal se abhi kar dena hai.

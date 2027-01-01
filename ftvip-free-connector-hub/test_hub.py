@@ -172,5 +172,27 @@ class TestHub(unittest.TestCase):
         self.assertEqual(hub.invoice_calculate([{"name":"leg","qty":4,"price":100}],0,50)["total"],350)
         self.assertAlmostEqual(hub.unit_convert(1,"km","mile")["result"],0.621371)
 
+    def test_canva_design_alternative(self):
+        plan = hub.design_planner("FTVIP Furniture", "story", "warm",
+                                  "Lakdi ke paaye wholesale", "Message karo")
+        self.assertEqual(plan["size"]["width"], 1080)
+        self.assertEqual(plan["size"]["height"], 1920)
+        self.assertIn("background", plan["color_palette"])
+        self.assertTrue(plan["export_checklist"])
+        with tempfile.TemporaryDirectory() as folder:
+            out_path = os.path.join(folder, "design.svg")
+            out = hub.design_svg("FTVIP <Furniture>", "social_post",
+                                 "professional", "Wholesale supply",
+                                 "Order karo", out_path)
+            self.assertEqual(out["saved_to"], out_path)
+            svg = open(out_path, encoding="utf-8").read()
+        self.assertIn("<svg", svg)
+        self.assertIn("&lt;Furniture&gt;", svg)  # escape check
+        self.assertNotIn("<Furniture>", svg)
+        names = [s["name"] for s in hub.registry()["paid_services"]]
+        self.assertIn("Canva", names)
+        with self.assertRaises(Exception):
+            hub.design_planner("x", "ghalat-preset")
+
 if __name__ == "__main__":
     unittest.main()
