@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-3648 free Claude Code agents, 3336 free skills aur 3336 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+3720 free Claude Code agents, 3408 free skills aur 3408 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
@@ -83,6 +83,8 @@ Department expert round 39: 14 naye departments (aloo-paratha-making-ops, qeema-
 Department expert round 40: 14 naye departments (nimbu-pani-ops, shikanji-ops, aam-panna-ops, jaljeera-ops, thandai-ops, badam-doodh-ops, masala-chai-ops, adrak-chai-ops, elaichi-chai-ops, sabz-chai-ops, kehwa-ops, cold-coffee-ops, mint-lemon-ops, imli-sherbet-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
 
 Department expert round 41: 14 naye departments (mango-shake-ops, banana-shake-ops, strawberry-shake-ops, chocolate-shake-ops, vanilla-shake-ops, cookies-cream-shake-ops, wafer-chocolate-shake-ops, sardai-ops, rose-sherbet-ops, lemon-soda-ops, masala-soda-ops, virgin-mojito-ops, peach-iced-tea-ops, lemon-iced-tea-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
+
+Department expert round 42: 14 naye departments (mango-smoothie-ops, berry-smoothie-ops, green-smoothie-ops, protein-smoothie-ops, orange-juice-ops, apple-juice-ops, pineapple-juice-ops, watermelon-juice-ops, carrot-juice-ops, beetroot-juice-ops, sugarcane-juice-ops, coconut-water-ops, falooda-shake-ops, bubble-tea-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal. Parallel FTVIP Coin Mining aur Earning Payment Tracker leads +2 har jagah shamil hain.
 
 FTVIP Max AI orchestrator +1 agent/skill/command: sab AI capability registry, 50 lakh registry slots (live agents nahi), specialist routing, manager/auditor/meta-auditor, 95+ gate, muft badal, lesson loop. Tool: ftvip-max-ai (alag folder).
 
