@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-1470 free Claude Code agents, 1158 free skills aur 1158 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+1540 free Claude Code agents, 1228 free skills aur 1228 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
@@ -21,6 +21,8 @@ Department expert round 8: 14 naye departments (mobile repair ops, generator UPS
 Department expert round 9: 14 naye departments (swimming pool ops, aquarium ops, beekeeping ops, mushroom farm ops, hydroponics ops, rainwater harvesting ops, borewell drilling ops, scaffolding ops, crane rental ops, forklift ops, flour mill ops, rice mill ops, brick kiln ops, marble granite ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
 Department expert round 10: 14 naye departments (spice grinding ops, oil expeller ops, ice plant ops, water bottling ops, feed mill ops, plastic recycling ops, scrap metal ops, timber sawmill ops, plywood ops, paint manufacturing ops, soap detergent ops, candle making ops, incense agarbatti ops, matchstick ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
+
+Department expert round 11: 14 naye departments (paper mill ops, jute bag ops, coir rope ops, bamboo craft ops, leather tanning ops, tyre retread ops, battery recycling ops, e-waste ops, glass bottle ops, ceramic tile ops, sanitaryware ops, fertilizer blending ops, sugar mill ops, tea processing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
 Rule: paid wala kaam pehle check karo paisay kyun mangta hai, phir muft badal banao, test karo, add karo aur sab ke liye free chhor do. Skip koi nahi.
 
