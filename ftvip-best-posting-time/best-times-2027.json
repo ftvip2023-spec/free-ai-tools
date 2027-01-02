@@ -1,0 +1,271 @@
+{
+  "version": "2027.1",
+  "timezone": "Asia/Karachi (PKT, UTC+5)",
+  "updated": "2027-01-02",
+  "sach": "Ye 2026 ke baray studies + Pakistan pattern par mabni starting slots hain, pakki guarantee nahi. Asal best time apnay account ke 48 ghantay scoreboard se seekha jayega.",
+  "avoid": [
+    "Friday 12:30-14:30 Jumuah window",
+    "Maghrib ke aas paas ka waqt (roz badalta hai, pehle check)",
+    "Live cricket match ke doran aham post",
+    "Ramadan mein din ke waqt: main window iftar ke baad se aadhi raat, doosri sehri se pehle"
+  ],
+  "platforms": {
+    "YouTube Shorts": {
+      "karachi": "Roz 19:00-21:00, Friday 20:00-23:00, Saturday 19:00-21:00",
+      "worldwide": "Friday-Saturday 16:00-19:00 audience local",
+      "slots": [
+        [
+          3,
+          "19:30",
+          "Thursday shaam"
+        ],
+        [
+          4,
+          "20:30",
+          "Friday raat"
+        ],
+        [
+          5,
+          "19:30",
+          "Saturday shaam"
+        ]
+      ],
+      "source": "Buffer 2026 (52M posts): Shorts Fri-Sat 16:00-19:00; Pakistan guide 2027-01-01: Shorts weekdays 19:00-21:00, Fri 20:00-23:00"
+    },
+    "YouTube": {
+      "karachi": "Upload weekdays 16:00-18:00 (viewing 19:00-23:00), weekend upload 10:00-12:00",
+      "worldwide": "Sunday 10:00 audience local, phir Mon-Tue shaam",
+      "slots": [
+        [
+          6,
+          "10:30",
+          "Sunday subah upload"
+        ],
+        [
+          1,
+          "17:00",
+          "Tuesday upload, shaam viewing"
+        ],
+        [
+          2,
+          "17:00",
+          "Wednesday upload"
+        ]
+      ],
+      "source": "Buffer 2026: long-form Sun 10:00 top; Pakistan guide: upload 60-90 min pehle, weekdays 16:00-18:00"
+    },
+    "Instagram": {
+      "karachi": "Reels 18:00-21:00, Wednesday 19:00 sab se pehle test, Thursday 09:00 doosra test",
+      "worldwide": "Wednesday best day, Thu 09:00 / Wed 12:00 aur 18:00 local",
+      "slots": [
+        [
+          2,
+          "19:00",
+          "Wednesday shaam Reel"
+        ],
+        [
+          3,
+          "09:00",
+          "Thursday subah test"
+        ],
+        [
+          5,
+          "20:00",
+          "Saturday raat"
+        ]
+      ],
+      "source": "Buffer 2026 (9.6M IG posts): Thu 09:00, Wed 12:00/18:00, Wed best; Pakistan: Reels 18:00-21:00"
+    },
+    "Facebook": {
+      "karachi": "12:00-14:00 aur 19:00-21:00, Wednesday/Thursday pehle",
+      "worldwide": "Tue-Wed 12:00-20:00, Thu 09:00 top slot local",
+      "slots": [
+        [
+          2,
+          "19:30",
+          "Wednesday shaam"
+        ],
+        [
+          3,
+          "12:30",
+          "Thursday dopahar"
+        ],
+        [
+          1,
+          "19:30",
+          "Tuesday shaam"
+        ]
+      ],
+      "source": "Sprout 2026 (2B engagements, 31 Mar 2026): Tue-Wed 12:00-20:00; Buffer: Thu 09:00; Pakistan: 13:00-16:00 + 19:00-21:00"
+    },
+    "TikTok": {
+      "karachi": "Roz 18:30-21:00, Friday/Saturday 20:00-23:00",
+      "worldwide": "Roz 18:00-23:00 + weekend subah local, Saturday best",
+      "slots": [
+        [
+          5,
+          "19:30",
+          "Saturday shaam"
+        ],
+        [
+          2,
+          "19:00",
+          "Wednesday shaam"
+        ],
+        [
+          4,
+          "20:30",
+          "Friday raat"
+        ]
+      ],
+      "source": "Buffer 2026: roz 18:00-23:00, Sat best; Metricool 2026 (2M posts): 18:00-20:00; Pakistan: 18:30-21:00"
+    },
+    "WhatsApp Status": {
+      "karachi": "11:00-13:00, 17:00-19:00, 20:00-22:00; aham Status 20:00 jab jawab dene wala mojood ho",
+      "worldwide": "08:00-10:00, 12:00-14:00, 20:00-22:00 local",
+      "slots": [
+        [
+          2,
+          "20:00",
+          "Wednesday raat"
+        ],
+        [
+          3,
+          "20:00",
+          "Thursday raat"
+        ],
+        [
+          5,
+          "11:00",
+          "Saturday subah family time"
+        ]
+      ],
+      "source": "Pakistan WhatsApp guide 2026-12-15: 11:00-13:00, 17:00-19:00, 20:00-22:00; koi bara official study nahi, andaza hai, views/replies se test lazmi"
+    },
+    "X": {
+      "karachi": "Tue-Thu 09:00-11:00 Pakistan audience; worldwide ke liye 21:00 PKT test (US/EU din)",
+      "worldwide": "Tue-Thu 09:00-11:00 ya 12:00-18:00 audience local",
+      "slots": [
+        [
+          2,
+          "09:00",
+          "Wednesday subah"
+        ],
+        [
+          1,
+          "09:00",
+          "Tuesday subah"
+        ],
+        [
+          2,
+          "21:00",
+          "Wednesday raat worldwide test"
+        ]
+      ],
+      "source": "Buffer 2026 (8.7M X posts): Tue 09:00 top, Wed best; Sprout 2026: Tue-Thu 12:00-18:00"
+    },
+    "LinkedIn": {
+      "karachi": "Tue-Thu 11:00-17:00, Wednesday 16:00 pehle; Pakistan office 08:00-10:00 doosra test",
+      "worldwide": "Wed 16:00, Fri 15:00-16:00 audience local",
+      "slots": [
+        [
+          2,
+          "16:00",
+          "Wednesday 4 bajay"
+        ],
+        [
+          1,
+          "11:30",
+          "Tuesday dopahar"
+        ],
+        [
+          3,
+          "11:30",
+          "Thursday dopahar"
+        ]
+      ],
+      "source": "Buffer 2026 (~5M posts): Wed 16:00 top; Sprout 2026: Tue-Thu 11:00-17:00; Pakistan guide: Tue-Thu 08:00-10:00"
+    },
+    "Pinterest": {
+      "karachi": "Tue-Thu 10:00-13:00",
+      "worldwide": "Tue-Thu 10:00-13:00 audience local, pins mahinon chaltay hain",
+      "slots": [
+        [
+          2,
+          "11:00",
+          "Wednesday subah"
+        ],
+        [
+          1,
+          "11:00",
+          "Tuesday subah"
+        ],
+        [
+          3,
+          "11:00",
+          "Thursday subah"
+        ]
+      ],
+      "source": "Sprout 2026: Tue-Thu 10:00-13:00, weekend kamzor"
+    },
+    "Threads": {
+      "karachi": "Weekday subah 07:00-12:00, Thursday 09:00 pehle",
+      "worldwide": "Thu 09:00, Wed best day audience local",
+      "slots": [
+        [
+          3,
+          "09:00",
+          "Thursday subah"
+        ],
+        [
+          2,
+          "09:00",
+          "Wednesday subah"
+        ],
+        [
+          1,
+          "09:00",
+          "Tuesday subah"
+        ]
+      ],
+      "source": "Buffer 2026 (2.5M Threads posts): Thu 09:00 top, Wed best, weekend kamzor"
+    }
+  },
+  "sources": [
+    {
+      "name": "Buffer 2026 State of Social Media Engagement (52M+ posts)",
+      "date": "2026-03-25",
+      "url": "https://buffer.com/resources/best-time-to-post-social-media/"
+    },
+    {
+      "name": "Sprout Social 2026 best times (~2B engagements, ~307k profiles, Nov 2025-Feb 2026)",
+      "date": "2026-03-31",
+      "url": "https://social9.com/blog/best-times-to-post-on-social-media-2026"
+    },
+    {
+      "name": "Metricool 2026 studies (TikTok 2M+ posts)",
+      "date": "2026-11-24",
+      "url": "https://metricool.com/best-time-to-post-social-networks/"
+    },
+    {
+      "name": "Iconosquare Nov 2026 (4,031,073 posts) via 2027 roundup",
+      "date": "2026-11-27",
+      "url": "https://weldergtm.com/guides/best-time-to-post"
+    },
+    {
+      "name": "Pakistan posting times guide (client campaigns, benchmark, guarantee nahi)",
+      "date": "2027-01-01",
+      "url": "https://sherazimarketingsolutions.com/what-are-the-best-posting-times-in-pakistan-for-instagram-facebook-tiktok-and-youtube/"
+    },
+    {
+      "name": "Pakistan social media times 2026 (practical guidance)",
+      "date": "2026-12-30",
+      "url": "http://onepostcloud.com/blog/best-time-to-post-social-media-pakistan"
+    },
+    {
+      "name": "Pakistan WhatsApp Status windows",
+      "date": "2026-12-15",
+      "url": "https://www.itsghani.com/blog/how-to-use-whatsapp-status-to-sell-more-every-day"
+    }
+  ]
+}
