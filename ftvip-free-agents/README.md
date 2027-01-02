@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-1891 free Claude Code agents, 1579 free skills aur 1579 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+1963 free Claude Code agents, 1651 free skills aur 1651 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
@@ -33,6 +33,10 @@ Department expert round 14: 14 naye departments (potato-chips ops, namkeen-snack
 Department expert round 15: 14 naye departments (potato-flour ops, onion-dehydration ops, garlic-processing ops, ginger-processing ops, turmeric-processing ops, chilli-processing ops, coriander-processing ops, cumin-processing ops, mustard-processing ops, coconut-processing ops, banana-processing ops, pineapple-processing ops, guava-processing ops, papaya-processing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
 Department expert round 16: 14 naye departments (apple-processing ops, pear-processing ops, peach-processing ops, plum-processing ops, apricot-processing ops, fig-processing ops, pomegranate-processing ops, watermelon-processing ops, melon-processing ops, grape-processing ops, strawberry-processing ops, lemon-processing ops, orange-processing ops, kinnow-processing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal. Company audit lead +1 har jagah shamil hai.
+
+Department expert round 17: 14 naye departments (tomato-processing ops, eggplant-processing ops, okra-processing ops, leafy-greens-processing ops, cabbage-processing ops, peas-processing ops, green-beans-processing ops, pumpkin-processing ops, sweet-potato-processing ops, beetroot-processing ops, radish-processing ops, turnip-processing ops, bottle-gourd-processing ops, bitter-gourd-processing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
+
+FTVIP Max AI orchestrator +1 agent/skill/command: sab AI capability registry, 50 lakh registry slots (live agents nahi), specialist routing, manager/auditor/meta-auditor, 95+ gate, muft badal, lesson loop. Tool: ftvip-max-ai (alag folder).
 
 Rule: paid wala kaam pehle check karo paisay kyun mangta hai, phir muft badal banao, test karo, add karo aur sab ke liye free chhor do. Skip koi nahi.
 
