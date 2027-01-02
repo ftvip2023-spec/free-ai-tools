@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-4495 free Claude Code agents, 4183 free skills aur 4183 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+4565 free Claude Code agents, 4253 free skills aur 4253 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
@@ -107,6 +107,8 @@ Department expert round 51: 14 naye departments (pear-chips-ops, pineapple-chips
 Department expert round 52: 14 naye departments (garlic-chips-ops, onion-chips-ops, ginger-chips-ops, kiwi-chips-ops, strawberry-chips-ops, lotus-root-chips-ops, yam-chips-ops, cassava-chips-ops, plantain-chips-ops, breadfruit-chips-ops, squash-chips-ops, parsnip-chips-ops, celery-chips-ops, leek-chips-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
 
 Department expert round 53: 14 naye departments (water-chestnut-chips-ops, artichoke-chips-ops, asparagus-chips-ops, bell-pepper-chips-ops, jalapeno-chips-ops, pickle-chips-ops, cheese-crisps-ops, seaweed-snacks-ops, edamame-snacks-ops, chickpea-puffs-ops, lentil-puffs-ops, quinoa-puffs-ops, rice-crackers-ops, corn-puffs-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
+
+Department expert round 54: 14 naye departments (wasabi-peas-ops, yogurt-raisins-ops, chocolate-raisins-ops, candied-almonds-ops, honey-roasted-peanuts-ops, spicy-cashews-ops, garlic-peanuts-ops, chili-lime-peanuts-ops, sesame-sticks-ops, rye-chips-ops, pita-chips-ops, tortilla-chips-ops, veggie-straws-ops, cheese-puffs-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
 
 FTVIP Max AI orchestrator +1 agent/skill/command: sab AI capability registry, 50 lakh registry slots (live agents nahi), specialist routing, manager/auditor/meta-auditor, 95+ gate, muft badal, lesson loop. Tool: ftvip-max-ai (alag folder).
 
