@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-2314 free Claude Code agents, 2002 free skills aur 2002 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+2384 free Claude Code agents, 2072 free skills aur 2072 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
@@ -45,6 +45,8 @@ Department expert round 20: 14 naye departments (brazil-nut-processing ops, maca
 Department expert round 21: 14 naye departments (oat-milk-ops, soy-milk-ops, rice-milk-ops, paneer-making-ops, frozen-dessert-ops, smoothie-blending-ops, cold-brew-ops, coffee-roasting-ops, sauce-making-ops, tofu-making-ops, tempeh-making-ops, kombucha-brewing-ops, kefir-making-ops, miso-making-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
 
 Department expert round 22: 14 naye departments (kimchi-making-ops, sauerkraut-making-ops, sourdough-baking-ops, idli-batter-ops, dosa-batter-ops, natto-making-ops, koji-making-ops, soy-sauce-brewing-ops, fish-sauce-making-ops, gochujang-making-ops, doenjang-making-ops, tepache-brewing-ops, kvass-brewing-ops, labneh-making-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
+
+Department expert round 23: 14 naye departments (shrikhand-making-ops, rabri-making-ops, kulfi-making-ops, falooda-making-ops, lassi-making-ops, chaas-making-ops, burfi-making-ops, peda-making-ops, jalebi-making-ops, halwa-making-ops, laddoo-making-ops, gulab-jamun-ops, rasgulla-making-ops, kheer-making-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
 
 FTVIP Max AI orchestrator +1 agent/skill/command: sab AI capability registry, 50 lakh registry slots (live agents nahi), specialist routing, manager/auditor/meta-auditor, 95+ gate, muft badal, lesson loop. Tool: ftvip-max-ai (alag folder).
 
