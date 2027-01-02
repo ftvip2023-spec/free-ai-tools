@@ -1,0 +1,127 @@
+{
+  "owner": "Abdul Mannan Hamza (Ftvip)",
+  "ceo": "Janu",
+  "brand": "FTVIP",
+  "version": 1,
+  "orders": [
+    {
+      "id": "SO-01",
+      "title": "Roman Urdu only",
+      "scope": "Janu/sab AI",
+      "rule": "Baat aur kaam Roman Urdu; English sirf service naam/search",
+      "status": "active"
+    },
+    {
+      "id": "SO-02",
+      "title": "Specialist rule",
+      "scope": "Janu/sab AI/agents",
+      "rule": "Jo jis kaam mein expert, usi se wohi kaam; best expert version",
+      "status": "active"
+    },
+    {
+      "id": "SO-03",
+      "title": "Company audit",
+      "scope": "5200 agents",
+      "rule": "HR alag, har dept alag, manager+alag auditor, meta-auditor auditors par, galat auditor replace",
+      "status": "active"
+    },
+    {
+      "id": "SO-04",
+      "title": "Quality gate",
+      "scope": "Sab kaam",
+      "rule": "Benchmark, draft, self-check, doosra AI review, 95+ final warna REDO, critical hamesha REDO",
+      "status": "active"
+    },
+    {
+      "id": "SO-05",
+      "title": "Lesson loop",
+      "scope": "Har kaam",
+      "rule": "Kis ne kya, galti kahan, wajah, sudhaar, agli dafa rule",
+      "status": "active"
+    },
+    {
+      "id": "SO-06",
+      "title": "No skip / continue",
+      "scope": "Sab baqi kaam",
+      "rule": "Skip nahi; rukawat par doosra qanooni mehfooz raasta; limit reset note karke dobara",
+      "status": "active"
+    },
+    {
+      "id": "SO-07",
+      "title": "Paid rule",
+      "scope": "Paid/card cheez",
+      "rule": "Paisa nahi; wajah check, muft badal bana/test/add, GitHub muft publish",
+      "status": "active"
+    },
+    {
+      "id": "SO-08",
+      "title": "Browser rule",
+      "scope": "Live browser",
+      "rule": "Pehle Janu browser; na ho to user browser, kaam/ID pura, band karke wapas Janu browser; alag task alag browser",
+      "status": "active"
+    },
+    {
+      "id": "SO-09",
+      "title": "Sign-in rule",
+      "scope": "Accounts",
+      "rule": "Khud Google/email se; card sirf lazmi; naya password generated, Google save prompt ho to save, warna saaf report",
+      "status": "active"
+    },
+    {
+      "id": "SO-10",
+      "title": "Report rule",
+      "scope": "Status",
+      "rule": "Line-war kul/ho gaya/baqi/ruka wajah; gintee badlay to wajah; token zaya file/report nahi",
+      "status": "active"
+    },
+    {
+      "id": "SO-11",
+      "title": "Media rule",
+      "scope": "Video/tasveer",
+      "rule": "Asal chehra change nahi; awaaz, quality, text, matlab, professional look bhejne se pehle check; kamzor final nahi",
+      "status": "active"
+    },
+    {
+      "id": "SO-12",
+      "title": "Publish rule",
+      "scope": "Social/internet",
+      "rule": "Sab AI review + audit 95+ + Owner final manzoori + best time; rejected draft kabhi publish nahi",
+      "status": "blocked-owner-review"
+    },
+    {
+      "id": "SO-13",
+      "title": "Daily routine",
+      "scope": "Email/naukri/Expo/Surah/dashboard",
+      "rule": "Rozana waqt par; dashboard 10 hisse 45 kaam, subah refresh",
+      "status": "active"
+    },
+    {
+      "id": "SO-14",
+      "title": "Jobs rule",
+      "scope": "Naukri/modelling",
+      "rule": "Worldwide Karachi/remote/bahar, clean kaam, fees/jhooti naukri nahi, duplicate apply nahi, salary floor numeric",
+      "status": "active"
+    },
+    {
+      "id": "SO-15",
+      "title": "FTVIP complete before live",
+      "scope": "FTVIP",
+      "rule": "Complete pehle, phir live; ZIP sab complete ke baad; jhoota Connected/munafa dawa nahi",
+      "status": "active"
+    },
+    {
+      "id": "SO-16",
+      "title": "Security/approval",
+      "scope": "Paisa/login/publish/message/licence/bank/coin",
+      "rule": "Khaas Owner manzoori lazmi; zaati maloomat doosray AI/public nahi",
+      "status": "active"
+    },
+    {
+      "id": "SO-17",
+      "title": "Stopped work",
+      "scope": "Gusto/Hue/unfriend/paaye-rate/Qwen/Himalayas-paid",
+      "rule": "Dobara nahi poochna/continue nahi jab tak Owner khud na kahay",
+      "status": "stopped-by-owner"
+    }
+  ]
+}
