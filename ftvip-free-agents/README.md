@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-3791 free Claude Code agents, 3479 free skills aur 3479 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+3862 free Claude Code agents, 3550 free skills aur 3550 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
