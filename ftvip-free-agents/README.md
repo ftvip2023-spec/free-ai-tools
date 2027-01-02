@@ -1,10 +1,12 @@
 # FTVIP Free Agents, Skills aur Commands
 
-910 free Claude Code agents, 598 free skills aur 598 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+980 free Claude Code agents, 668 free skills aur 668 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
 Department expert round 2: 14 naye departments (marketing, sales, finance, customer care, engineering, design, research, security, logistics, manufacturing, agriculture, healthcare support, education, media) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
+
+Department expert round 3: 14 naye departments (ecommerce ops, export trade, real estate ops, hospitality tourism, construction ops, automotive ops, textile fashion, food restaurant ops, sports fitness ops, environment sustainability, energy utilities, telecom ops, retail ops, nonprofit welfare) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
 Rule: paid wala kaam pehle check karo paisay kyun mangta hai, phir muft badal banao, test karo, add karo aur sab ke liye free chhor do. Skip koi nahi.
 
