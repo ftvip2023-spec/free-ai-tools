@@ -135,9 +135,9 @@ def segment(media, overlay, out, w, h, dur, zoom_in=True):
         z = "min(zoom+0.0016,1.18)" if zoom_in else "if(eq(on,1),1.18,max(zoom-0.0016,1.0))"
         enh = out + ".enh.png"
         im = enhance(Image.open(media))
-        s2 = max((w*2)/im.width, (h*2)/im.height)
+        s2 = max((w*1.4)/im.width, (h*1.4)/im.height)
         im.resize((int(im.width*s2)+1, int(im.height*s2)+1), Image.LANCZOS).save(enh)
-        vf = (f"scale={int(w*1.5)}:{int(h*1.5)}:force_original_aspect_ratio=increase:flags=lanczos,crop={int(w*1.5)}:{int(h*1.5)},"
+        vf = (f"scale={int(w*1.2)}:{int(h*1.2)}:force_original_aspect_ratio=increase:flags=lanczos,crop={int(w*1.2)}:{int(h*1.2)},"
               f"zoompan=z='{z}':d={frames}:s={w}x{h}:fps=30,"
               f"unsharp=5:5:0.7:5:5:0.0,eq=saturation=1.10:contrast=1.04")
         inp = ["-loop", "1", "-i", enh]
@@ -146,14 +146,14 @@ def segment(media, overlay, out, w, h, dur, zoom_in=True):
           f"[bg][ov]overlay=0:0,format=yuv420p[v]")
     run(["ffmpeg","-v","error","-y",*inp,"-loop","1","-i",overlay,
          "-filter_complex",fc,"-map","[v]","-t",str(dur),"-r","30",
-         "-c:v","libx264","-crf","15","-preset","fast","-profile:v","high","-level","4.2",out])
+         "-c:v","libx264","-crf","16","-preset","veryfast","-profile:v","high","-level","4.2",out])
 
 def still_segment(png, out, w, h, dur):
     frames = int(dur * 30)
-    vf = (f"scale={int(w*1.5)}:{int(h*1.5)},zoompan=z='min(zoom+0.0012,1.12)':d={frames}:"
+    vf = (f"scale={int(w*1.2)}:{int(h*1.2)},zoompan=z='min(zoom+0.0012,1.12)':d={frames}:"
           f"s={w}x{h}:fps=30,format=yuv420p")
     run(["ffmpeg","-v","error","-y","-loop","1","-i",png,"-vf",vf,
-         "-t",str(dur),"-r","30","-c:v","libx264","-crf","15","-preset","fast","-profile:v","high","-level","4.2",out])
+         "-t",str(dur),"-r","30","-c:v","libx264","-crf","16","-preset","veryfast","-profile:v","high","-level","4.2",out])
 
 def main():
     ap = argparse.ArgumentParser(description="FTVIP Kinetic Video engine")
@@ -193,7 +193,7 @@ def main():
     cf = os.path.join(tmp, "confetti"); confetti_frames(cf, op, w, h)
     s = os.path.join(tmp, "seg-outro.mp4")
     run(["ffmpeg","-v","error","-y","-framerate","30","-i",os.path.join(cf,"c%03d.png"),
-         "-c:v","libx264","-crf","15","-preset","fast","-profile:v","high","-level","4.2","-pix_fmt","yuv420p",s])
+         "-c:v","libx264","-crf","16","-preset","veryfast","-profile:v","high","-level","4.2","-pix_fmt","yuv420p",s])
     segs.append(s)
     # Concat + audio
     lst = os.path.join(tmp, "list.txt")
