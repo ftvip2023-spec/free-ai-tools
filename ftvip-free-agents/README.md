@@ -24,6 +24,8 @@ Department expert round 10: 14 naye departments (spice grinding ops, oil expelle
 
 Department expert round 11: 14 naye departments (paper mill ops, jute bag ops, coir rope ops, bamboo craft ops, leather tanning ops, tyre retread ops, battery recycling ops, e-waste ops, glass bottle ops, ceramic tile ops, sanitaryware ops, fertilizer blending ops, sugar mill ops, tea processing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
+Department expert round 12: 14 naye departments (cotton ginning ops, handloom weaving ops, brass casting ops, aluminium fabrication ops, upvc window ops, cement block ops, asphalt mixing ops, salt harvesting ops, date packing ops, mango processing ops, citrus packing ops, meat processing ops, egg grading ops, honey packing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
+
 Rule: paid wala kaam pehle check karo paisay kyun mangta hai, phir muft badal banao, test karo, add karo aur sab ke liye free chhor do. Skip koi nahi.
 
 Install:
