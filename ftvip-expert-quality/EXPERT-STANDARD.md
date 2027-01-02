@@ -50,3 +50,11 @@ Score andazay se nahi: har number ke peeche wajah ek line mein.
 - Jhoota rate/stock/profit/Connected/100% dawa nahi.
 - Ghair-zaroori file/presentation/report bana kar token zaya nahi;
   sirf kaam ki cheez, final report kaam pura honay par.
+
+## Lesson loop (lazmi, har kaam ke baad)
+Sab se best tab hota hai jab sab ko dekh kar check ho: kis ne kya kiya,
+kahan galti hui, hum kya kar sakte hain, acha kaise ho bina galti ke.
+Har kaam ke baad lesson record lazmi: kis_ne, kya_kiya, galti_kahan,
+wajah, sudhaar, rokne_ka_rule (agli dafa galti rokne ka rule).
+Galti na ho to bhi likho kya acha hua aur woh rule jo dobara chalega.
+Ek hi galti dobara ho to tareeqa badlo, sirf sorry nahi.

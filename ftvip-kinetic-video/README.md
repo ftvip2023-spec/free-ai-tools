@@ -36,3 +36,10 @@ Sirf ffmpeg + Pillow, koi paisa/card/login nahi.
 - Chehra change nahi, jhoota rate/size/stock/delivery dawa nahi.
 - Publish/message/paisa/login Owner manzoori ke baghair nahi.
 - Bakwas draft qabool nahi; professional quality check lazmi.
+
+## Quality audit rule (2027-01-02)
+Asal bheji tasveer hi lagegi, screenshot/code wali tasveer kabhi nahi.
+Source ratio ke hisaab se vertical/landscape chuno, portrait tasveer ko
+landscape crop karke quality bakwas nahi karni. Engine enhance + Lanczos
+upscale + unsharp + CRF15 karta hai, chehra change nahi hota. Text
+lower-third par, chehray par kabhi nahi. Frames audit 95+ warna REDO.

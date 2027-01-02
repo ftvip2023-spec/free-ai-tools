@@ -6,7 +6,7 @@ lyrics ya doosron ki footage istemal nahi hoti — sirf apni media daalo.
 Owner: Abdul Mannan Hamza (Ftvip). CEO: Janu. Brand: FTVIP.
 """
 import argparse, os, random, subprocess, sys, tempfile
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -32,9 +32,18 @@ def fit_font(draw, text, max_w, start):
 def cover(img, w, h):
     img = img.convert("RGB")
     s = max(w / img.width, h / img.height)
-    img = img.resize((int(img.width * s) + 1, int(img.height * s) + 1))
+    img = img.resize((int(img.width * s) + 1, int(img.height * s) + 1), Image.LANCZOS)
     x = (img.width - w) // 2; y = (img.height - h) // 2
     return img.crop((x, y, x + w, y + h))
+
+def enhance(img):
+    """Professional quality: halka autocontrast, rang, tezgi. Chehra/shakal change nahi."""
+    img = ImageOps.autocontrast(img.convert("RGB"), cutoff=0.5)
+    img = ImageEnhance.Color(img).enhance(1.12)
+    img = ImageEnhance.Contrast(img).enhance(1.06)
+    img = ImageEnhance.Brightness(img).enhance(1.02)
+    img = img.filter(ImageFilter.UnsharpMask(radius=2.2, percent=135, threshold=2))
+    return img
 
 def spaced(text):
     return " ".join(list(text.replace(" ", "  ")))
@@ -64,7 +73,7 @@ def title_png(path, title, subtitle, w, h, mask_img=None):
             md.text((x, y), line, font=f, fill=255)
             accent_x = None
         if mask_img is not None:
-            fill = cover(Image.open(mask_img), w, h)
+            fill = cover(ImageEnhance.Brightness(enhance(Image.open(mask_img))).enhance(1.45), w, h)
             img.paste(fill, (0, 0), mask)
         else:
             img.paste((255, 255, 255), (0, 0), mask)
@@ -84,7 +93,7 @@ def word_png(path, word, w, h):
     d = ImageDraw.Draw(img)
     f = fit_font(d, word.upper(), int(w * 0.88), int(h * 0.24))
     tw = d.textlength(word.upper(), font=f)
-    x = (w - tw) // 2; y = (h - f.size) // 2
+    x = (w - tw) // 2; y = int(h * 0.70)  # lower-third, chehra/product dhakta nahi
     shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
     sd.text((x + 6, y + 8), word.upper(), font=f, fill=(0, 0, 0, 200))
@@ -120,27 +129,31 @@ def segment(media, overlay, out, w, h, dur, zoom_in=True):
     frames = int(dur * 30)
     if is_video:
         vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,"
-              f"crop={w}:{h},fps=30,eq=saturation=1.25:contrast=1.08")
+              f"crop={w}:{h},fps=30,unsharp=5:5:0.7:5:5:0.0,eq=saturation=1.10:contrast=1.04")
         inp = ["-i", media]
     else:
         z = "min(zoom+0.0016,1.18)" if zoom_in else "if(eq(on,1),1.18,max(zoom-0.0016,1.0))"
-        vf = (f"scale={int(w*1.5)}:{int(h*1.5)}:force_original_aspect_ratio=increase,crop={int(w*1.5)}:{int(h*1.5)},"
+        enh = out + ".enh.png"
+        im = enhance(Image.open(media))
+        s2 = max((w*2)/im.width, (h*2)/im.height)
+        im.resize((int(im.width*s2)+1, int(im.height*s2)+1), Image.LANCZOS).save(enh)
+        vf = (f"scale={int(w*1.5)}:{int(h*1.5)}:force_original_aspect_ratio=increase:flags=lanczos,crop={int(w*1.5)}:{int(h*1.5)},"
               f"zoompan=z='{z}':d={frames}:s={w}x{h}:fps=30,"
-              f"eq=saturation=1.25:contrast=1.08")
-        inp = ["-loop", "1", "-i", media]
+              f"unsharp=5:5:0.7:5:5:0.0,eq=saturation=1.10:contrast=1.04")
+        inp = ["-loop", "1", "-i", enh]
     fc = (f"[0:v]{vf}[bg];[1:v]format=yuva420p,fade=t=in:st=0:d=0.12:alpha=1,"
           f"fade=t=out:st={max(dur-0.15,0):.2f}:d=0.15:alpha=1[ov];"
           f"[bg][ov]overlay=0:0,format=yuv420p[v]")
     run(["ffmpeg","-v","error","-y",*inp,"-loop","1","-i",overlay,
          "-filter_complex",fc,"-map","[v]","-t",str(dur),"-r","30",
-         "-c:v","libx264","-crf","18","-preset","veryfast",out])
+         "-c:v","libx264","-crf","15","-preset","fast","-profile:v","high","-level","4.2",out])
 
 def still_segment(png, out, w, h, dur):
     frames = int(dur * 30)
     vf = (f"scale={int(w*1.5)}:{int(h*1.5)},zoompan=z='min(zoom+0.0012,1.12)':d={frames}:"
           f"s={w}x{h}:fps=30,format=yuv420p")
     run(["ffmpeg","-v","error","-y","-loop","1","-i",png,"-vf",vf,
-         "-t",str(dur),"-r","30","-c:v","libx264","-crf","18","-preset","veryfast",out])
+         "-t",str(dur),"-r","30","-c:v","libx264","-crf","15","-preset","fast","-profile:v","high","-level","4.2",out])
 
 def main():
     ap = argparse.ArgumentParser(description="FTVIP Kinetic Video engine")
@@ -180,7 +193,7 @@ def main():
     cf = os.path.join(tmp, "confetti"); confetti_frames(cf, op, w, h)
     s = os.path.join(tmp, "seg-outro.mp4")
     run(["ffmpeg","-v","error","-y","-framerate","30","-i",os.path.join(cf,"c%03d.png"),
-         "-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",s])
+         "-c:v","libx264","-crf","15","-preset","fast","-profile:v","high","-level","4.2","-pix_fmt","yuv420p",s])
     segs.append(s)
     # Concat + audio
     lst = os.path.join(tmp, "list.txt")
