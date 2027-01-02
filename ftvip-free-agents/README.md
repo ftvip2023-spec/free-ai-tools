@@ -1,6 +1,6 @@
 # FTVIP Free Agents, Skills aur Commands
 
-1680 free Claude Code agents, 1368 free skills aur 1368 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
+1750 free Claude Code agents, 1438 free skills aur 1438 free commands (.md files). Paid tools/services ke muft badal: har industry, har profession aur har aam kaam ke liye — sehat, qanoon, paisa, taleem, engineering, trades, karobar, zaraat, transport, media, khel, IT, ghar, community, science aur bohat kuch.
 
 Department expert round: 14 departments (operations, HR, legal, data, product, QA, supply chain, procurement, warehouse, training, community, risk, innovation, administration) x 5 roles (manager, alag auditor, specialist, checker, improver) = 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, quality/audit gate (95+ hi final) aur muft badal. Team structure: manager kaam baantta hai, auditor manager samet sab ko audit karta hai, galat kaam doosra phir teesra sudhaarta hai, position change/replace rule aur limit reset note lazmi hai.
 
@@ -27,6 +27,8 @@ Department expert round 11: 14 naye departments (paper mill ops, jute bag ops, c
 Department expert round 12: 14 naye departments (cotton ginning ops, handloom weaving ops, brass casting ops, aluminium fabrication ops, upvc window ops, cement block ops, asphalt mixing ops, salt harvesting ops, date packing ops, mango processing ops, citrus packing ops, meat processing ops, egg grading ops, honey packing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
 Department expert round 13: 14 naye departments (ice cream ops, chocolate making ops, biscuit making ops, noodle making ops, pickle making ops, jam making ops, juice processing ops, vinegar making ops, ketchup making ops, mayonnaise making ops, cheese making ops, yogurt making ops, butter making ops, ghee making ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
+
+Department expert round 14: 14 naye departments (potato-chips ops, namkeen-snack ops, papad-making ops, vermicelli-making ops, corn-processing ops, peanut-processing ops, sesame-processing ops, sunflower-seed ops, soybean-processing ops, lentil-milling ops, chickpea-processing ops, sorghum-processing ops, millet-processing ops, barley-processing ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop aur muft badal.
 
 Rule: paid wala kaam pehle check karo paisay kyun mangta hai, phir muft badal banao, test karo, add karo aur sab ke liye free chhor do. Skip koi nahi.
 
