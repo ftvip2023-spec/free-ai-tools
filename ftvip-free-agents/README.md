@@ -116,6 +116,8 @@ Department expert round 56: 14 naye departments (pani-puri-kit-ops, ragda-pattic
 
 Department expert round 57: 14 naye departments (vada-pav-kit-ops, dabeli-kit-ops, misal-pav-kit-ops, pav-bhaji-kit-ops, bhel-puri-kit-ops, jhal-muri-kit-ops, ghugni-chaat-kit-ops, aloo-tikki-kit-ops, chole-bhature-kit-ops, rajma-chawal-kit-ops, kadhi-pakora-kit-ops, dal-makhani-kit-ops, paneer-tikka-kit-ops, mushroom-tikka-kit-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
 
+Department expert round 58: 14 naye departments (soya-chaap-tikka-kit-ops, hariyali-paneer-tikka-kit-ops, achari-paneer-tikka-kit-ops, malai-soya-chaap-kit-ops, tandoori-aloo-kit-ops, bharwan-mirchi-kit-ops, corn-chaat-kit-ops, moong-sprout-chaat-kit-ops, chana-salad-kit-ops, fruit-salad-kit-ops, kachumber-salad-kit-ops, boondi-raita-kit-ops, cucumber-raita-kit-ops, mint-raita-kit-ops) x 5 roles (manager, alag auditor, specialist, checker, improver) = aur 70 agents/skills/commands, har ek ka alag angle, benchmark, lazmi check, audit gate (95+ hi final, critical maslay par score jo bhi ho REDO), lesson loop, specialist rule aur muft badal.
+
 FTVIP Max AI orchestrator +1 agent/skill/command: sab AI capability registry, 50 lakh registry slots (live agents nahi), specialist routing, manager/auditor/meta-auditor, 95+ gate, muft badal, lesson loop. Tool: ftvip-max-ai (alag folder).
 
 Rule: paid wala kaam pehle check karo paisay kyun mangta hai, phir muft badal banao, test karo, add karo aur sab ke liye free chhor do. Skip koi nahi.
