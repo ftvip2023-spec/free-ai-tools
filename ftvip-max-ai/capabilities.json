@@ -1,0 +1,605 @@
+{
+ "version": "1.0.0",
+ "sach": "Capability registry hai, kisi AI ki copy nahi. Paid/free haalat waqt ke saath badal sakti hai; istemal se pehle check karo. Connected gintee alag surfaces ki hain, merge nahi karni.",
+ "categories": [
+  {
+   "id": "chat-reasoning",
+   "naam": "Chat aur Reasoning",
+   "kaam": "sawal jawab, soch, plan, likhai",
+   "keywords": [
+    "chat",
+    "sawal",
+    "plan",
+    "likho",
+    "reasoning",
+    "mashwara"
+   ]
+  },
+  {
+   "id": "coding",
+   "naam": "Coding aur Software",
+   "kaam": "code, app, website, debug, test",
+   "keywords": [
+    "code",
+    "app",
+    "website",
+    "software",
+    "debug",
+    "program"
+   ]
+  },
+  {
+   "id": "image",
+   "naam": "Image",
+   "kaam": "tasveer banana/edit, design visual",
+   "keywords": [
+    "image",
+    "tasveer",
+    "photo",
+    "picture",
+    "logo"
+   ]
+  },
+  {
+   "id": "video",
+   "naam": "Video",
+   "kaam": "video banana/edit, animation",
+   "keywords": [
+    "video",
+    "animation",
+    "reel",
+    "shorts"
+   ]
+  },
+  {
+   "id": "voice",
+   "naam": "Voice aur Audio",
+   "kaam": "awaaz, TTS, transcription, call",
+   "keywords": [
+    "voice",
+    "awaaz",
+    "audio",
+    "bol",
+    "transcribe"
+   ]
+  },
+  {
+   "id": "music",
+   "naam": "Music",
+   "kaam": "gaana, background music, sound",
+   "keywords": [
+    "music",
+    "gaana",
+    "song",
+    "sound"
+   ]
+  },
+  {
+   "id": "search-research",
+   "naam": "Search aur Research",
+   "kaam": "web search, sources, report",
+   "keywords": [
+    "search",
+    "research",
+    "maloomat",
+    "report",
+    "source"
+   ]
+  },
+  {
+   "id": "data",
+   "naam": "Data aur Analytics",
+   "kaam": "data saaf, chart, hisaab, prediction",
+   "keywords": [
+    "data",
+    "chart",
+    "analytics",
+    "excel",
+    "hisaab"
+   ]
+  },
+  {
+   "id": "office",
+   "naam": "Office aur Documents",
+   "kaam": "doc, sheet, presentation, email",
+   "keywords": [
+    "document",
+    "presentation",
+    "sheet",
+    "email",
+    "office"
+   ]
+  },
+  {
+   "id": "design",
+   "naam": "Design",
+   "kaam": "UI/UX, brand, poster, layout",
+   "keywords": [
+    "design",
+    "poster",
+    "brand",
+    "ui",
+    "ux",
+    "layout"
+   ]
+  },
+  {
+   "id": "automation",
+   "naam": "Automation aur Agents",
+   "kaam": "workflow, browser task, routine",
+   "keywords": [
+    "automation",
+    "workflow",
+    "agent",
+    "routine",
+    "task"
+   ]
+  },
+  {
+   "id": "business-sales",
+   "naam": "Business aur Sales",
+   "kaam": "sales, marketing, customer, sourcing",
+   "keywords": [
+    "sales",
+    "business",
+    "marketing",
+    "customer",
+    "sourcing"
+   ]
+  },
+  {
+   "id": "education",
+   "naam": "Education",
+   "kaam": "seekhna, course, Quran teaching support",
+   "keywords": [
+    "course",
+    "seekh",
+    "education",
+    "quran",
+    "tutor"
+   ]
+  },
+  {
+   "id": "health-fitness",
+   "naam": "Health aur Fitness",
+   "kaam": "fitness plan, sehat maloomat (doctor badal nahi)",
+   "keywords": [
+    "health",
+    "fitness",
+    "sehat",
+    "workout"
+   ]
+  },
+  {
+   "id": "finance",
+   "naam": "Finance",
+   "kaam": "budget, trading research (munafa guarantee nahi)",
+   "keywords": [
+    "finance",
+    "budget",
+    "trading",
+    "paisa",
+    "bank"
+   ]
+  },
+  {
+   "id": "robotics-iot",
+   "naam": "Robotics aur IoT",
+   "kaam": "robot, device, smart home, Alexa/Siri bridge",
+   "keywords": [
+    "robot",
+    "device",
+    "alexa",
+    "siri",
+    "smart"
+   ]
+  }
+ ],
+ "providers": [
+  {
+   "naam": "Janu / Muse (apna)",
+   "categories": [
+    "chat-reasoning",
+    "coding",
+    "automation",
+    "business-sales",
+    "search-research",
+    "office"
+   ],
+   "haalat": "connected",
+   "paid": "Paid plan mumkin",
+   "free": "Free had mumkin",
+   "kaam": "CEO orchestrator, connectors, browser, subagents, memory, audit",
+   "kamzori": "Model weights nahi badaltay; limit ho sakti hai",
+   "muft_badal": "FTVIP Max router + local tools + doosray free AI"
+  },
+  {
+   "naam": "ChatGPT (OpenAI)",
+   "categories": [
+    "chat-reasoning",
+    "coding",
+    "image",
+    "voice",
+    "search-research"
+   ],
+   "haalat": "connected takreeban 1449 plugins",
+   "paid": "Plus/Pro paid",
+   "free": "Free plan had ke saath",
+   "kaam": "Chat, code, image, plugins/connectors",
+   "kamzori": "Free limit, kuch plugins account/paid",
+   "muft_badal": "Guest/free plugins + FTVIP hub"
+  },
+  {
+   "naam": "Claude (Anthropic)",
+   "categories": [
+    "chat-reasoning",
+    "coding",
+    "office"
+   ],
+   "haalat": "connected, plugins 1623",
+   "paid": "Pro/Max paid",
+   "free": "Free plan",
+   "kaam": "Lambi likhai, code, plugins",
+   "kamzori": "Context limit plugins se, sign-in rukawat",
+   "muft_badal": "Claude Code local agents + free badal"
+  },
+  {
+   "naam": "Claude Code",
+   "categories": [
+    "coding",
+    "automation"
+   ],
+   "haalat": "local install, sign-in paid gate",
+   "paid": "Pro/Max/API paid",
+   "free": "Free mein shamil nahi",
+   "kaam": "Agents/skills/commands local registry",
+   "kamzori": "Bina plan live run nahi",
+   "muft_badal": "FTVIP free agents package + Janu subagents"
+  },
+  {
+   "naam": "Gemini (Google)",
+   "categories": [
+    "chat-reasoning",
+    "image",
+    "video",
+    "search-research",
+    "office"
+   ],
+   "haalat": "connected ftvip2023",
+   "paid": "Advanced paid",
+   "free": "Free plan",
+   "kaam": "Chat, image/video, Google services",
+   "kamzori": "Customize kuch paid/sign-in",
+   "muft_badal": "Free plan + AI Studio free tier check"
+  },
+  {
+   "naam": "Google AI Studio",
+   "categories": [
+    "chat-reasoning",
+    "coding",
+    "image",
+    "voice"
+   ],
+   "haalat": "connect baqi (Owner ke haath mein dena hai)",
+   "paid": "Paid tier mumkin",
+   "free": "Free tier/quota mumkin",
+   "kaam": "Gemini models test, API prototype",
+   "kamzori": "Quota/region/key had; key chat mein nahi",
+   "muft_badal": "Gemini free + local tools; key Secure Vault se"
+  },
+  {
+   "naam": "Grok (xAI)",
+   "categories": [
+    "chat-reasoning",
+    "search-research",
+    "image"
+   ],
+   "haalat": "connected 34/62",
+   "paid": "Paid plans",
+   "free": "Free had",
+   "kaam": "Chat, X/search, image",
+   "kamzori": "28 connectors paid/org",
+   "muft_badal": "Free hisa + muft badal registry"
+  },
+  {
+   "naam": "Kimi (Moonshot)",
+   "categories": [
+    "chat-reasoning",
+    "office",
+    "search-research"
+   ],
+   "haalat": "connected 220/227",
+   "paid": "Membership paid",
+   "free": "Free hisa",
+   "kaam": "Lambi document, plugins/skills",
+   "kamzori": "7 paid baqi",
+   "muft_badal": "Free plugins/skills + hub"
+  },
+  {
+   "naam": "Mistral",
+   "categories": [
+    "chat-reasoning",
+    "coding"
+   ],
+   "haalat": "connected 49/51",
+   "paid": "Paid plans",
+   "free": "Free plan",
+   "kaam": "Chat, code, connectors",
+   "kamzori": "Canva MCP/MFA ruka",
+   "muft_badal": "Free connectors + hub"
+  },
+  {
+   "naam": "Perplexity",
+   "categories": [
+    "search-research",
+    "chat-reasoning"
+   ],
+   "haalat": "connected 28 definite",
+   "paid": "Pro/Max paid",
+   "free": "Free search",
+   "kaam": "Sources ke saath search",
+   "kamzori": "Connectors paid gate",
+   "muft_badal": "FTVIP hub web_search/web_fetch"
+  },
+  {
+   "naam": "DeepSeek",
+   "categories": [
+    "chat-reasoning",
+    "coding"
+   ],
+   "haalat": "connected, connectors 0",
+   "paid": "API paid mumkin",
+   "free": "Free chat",
+   "kaam": "Chat, code, open harness",
+   "kamzori": "Connectors nahi; DSH preview",
+   "muft_badal": "DSH + FTVIP hub skill"
+  },
+  {
+   "naam": "Microsoft Copilot",
+   "categories": [
+    "chat-reasoning",
+    "office",
+    "image"
+   ],
+   "haalat": "sources 8/14, Microsoft account locked",
+   "paid": "Pro/365 paid",
+   "free": "Free had",
+   "kaam": "Office, chat, image",
+   "kamzori": "Account lock, kuch paid/financial skip",
+   "muft_badal": "Janu + free office tools"
+  },
+  {
+   "naam": "Meta AI",
+   "categories": [
+    "chat-reasoning",
+    "image"
+   ],
+   "haalat": "app connected, ID nazar nahi",
+   "paid": "Paid mumkin",
+   "free": "Free app",
+   "kaam": "Chat, image",
+   "kamzori": "Browser share nahi khulta",
+   "muft_badal": "Screenshot/text se review"
+  },
+  {
+   "naam": "Qwen (Alibaba)",
+   "categories": [
+    "chat-reasoning",
+    "coding",
+    "image"
+   ],
+   "haalat": "puzzle par ruka, chhoda hua",
+   "paid": "API paid mumkin",
+   "free": "Free chat mumkin",
+   "kaam": "Chat, code, image",
+   "kamzori": "Verify nahi hua",
+   "muft_badal": "Doosray free AI"
+  },
+  {
+   "naam": "Poe",
+   "categories": [
+    "chat-reasoning"
+   ],
+   "haalat": "private FTVIPAssistant tayyar",
+   "paid": "Subscription paid",
+   "free": "Free had",
+   "kaam": "Kai models ek jagah",
+   "kamzori": "Points limit",
+   "muft_badal": "Seedha free AI"
+  },
+  {
+   "naam": "Character.AI",
+   "categories": [
+    "chat-reasoning"
+   ],
+   "haalat": "private FTVIP Assistant tayyar",
+   "paid": "Paid mumkin",
+   "free": "Free had",
+   "kaam": "Character chat",
+   "kamzori": "Kaam ke liye had",
+   "muft_badal": "Janu/FTVIP assistant"
+  },
+  {
+   "naam": "Midjourney",
+   "categories": [
+    "image",
+    "design"
+   ],
+   "haalat": "connected nahi",
+   "paid": "Paid subscription",
+   "free": "Free nahi",
+   "kaam": "High quality image art",
+   "kamzori": "Card/paid lazmi",
+   "muft_badal": "FLUX/Canva free/local image tools"
+  },
+  {
+   "naam": "Stability AI / FLUX",
+   "categories": [
+    "image",
+    "video"
+   ],
+   "haalat": "FLUX connector connected",
+   "paid": "API paid mumkin",
+   "free": "Free/open models",
+   "kaam": "Image banana/edit",
+   "kamzori": "GPU/API had",
+   "muft_badal": "Local/open model jab hardware ho"
+  },
+  {
+   "naam": "Runway / video AI",
+   "categories": [
+    "video"
+   ],
+   "haalat": "connected nahi verify",
+   "paid": "Paid credits",
+   "free": "Trial had",
+   "kaam": "Video generation/edit",
+   "kamzori": "Credits/card",
+   "muft_badal": "ffmpeg + kinetic engine muft"
+  },
+  {
+   "naam": "ElevenLabs",
+   "categories": [
+    "voice"
+   ],
+   "haalat": "connector connected",
+   "paid": "Paid credits",
+   "free": "Free had",
+   "kaam": "Voice agents/TTS",
+   "kamzori": "Credits limit",
+   "muft_badal": "Piper Urdu local + script planner"
+  },
+  {
+   "naam": "Suno / music AI",
+   "categories": [
+    "music"
+   ],
+   "haalat": "connected nahi verify",
+   "paid": "Paid plans",
+   "free": "Free had",
+   "kaam": "Gaana/music",
+   "kamzori": "Copyright/license check lazmi",
+   "muft_badal": "Apni dhun/royalty-free + local tools"
+  },
+  {
+   "naam": "Cursor / coding IDE AI",
+   "categories": [
+    "coding"
+   ],
+   "haalat": "connected nahi",
+   "paid": "Paid plans",
+   "free": "Free had",
+   "kaam": "Code editor AI",
+   "kamzori": "Subscription",
+   "muft_badal": "Claude Code package + Janu coding"
+  },
+  {
+   "naam": "Replit / Lovable",
+   "categories": [
+    "coding",
+    "automation"
+   ],
+   "haalat": "connectors connected",
+   "paid": "Paid plans",
+   "free": "Free had",
+   "kaam": "App banana/deploy",
+   "kamzori": "Deploy/credit had",
+   "muft_badal": "Local PWA + GitHub free"
+  },
+  {
+   "naam": "Hugging Face",
+   "categories": [
+    "coding",
+    "image",
+    "voice",
+    "data"
+   ],
+   "haalat": "connected profile",
+   "paid": "Paid compute mumkin",
+   "free": "Free models/spaces",
+   "kaam": "Open models, datasets",
+   "kamzori": "GPU quota",
+   "muft_badal": "Local chhota model/hardware had"
+  },
+  {
+   "naam": "Ollama / Open WebUI / Dify",
+   "categories": [
+    "chat-reasoning",
+    "automation"
+   ],
+   "haalat": "local nahi laga RAM/GPU/Docker had",
+   "paid": "Muft open source",
+   "free": "Muft",
+   "kaam": "Local LLM chalana",
+   "kamzori": "RAM/GPU chahiye",
+   "muft_badal": "Chhota model ya cloud free AI"
+  },
+  {
+   "naam": "n8n / Zapier / Make",
+   "categories": [
+    "automation"
+   ],
+   "haalat": "n8n local, Zapier connected",
+   "paid": "Paid plans",
+   "free": "n8n self-host muft",
+   "kaam": "Workflow automation",
+   "kamzori": "Hamesha on rakhna, trial khatam",
+   "muft_badal": "n8n local + Janu routines"
+  },
+  {
+   "naam": "Canva / Figma / Adobe",
+   "categories": [
+    "design",
+    "image",
+    "video",
+    "office"
+   ],
+   "haalat": "connectors connected",
+   "paid": "Paid plans",
+   "free": "Free plan",
+   "kaam": "Design, poster, presentation",
+   "kamzori": "Kuch features paid/MFA",
+   "muft_badal": "Free plan + Pillow/ffmpeg local"
+  },
+  {
+   "naam": "Alexa (Amazon)",
+   "categories": [
+    "voice",
+    "robotics-iot"
+   ],
+   "haalat": "bridge tayyar, Amazon AI-agent refusal",
+   "paid": "Device/account",
+   "free": "Skill dev muft",
+   "kaam": "Voice skill, smart home",
+   "kamzori": "Amazon sign-in/approval Owner qadam",
+   "muft_badal": "FTVIP voice bridge tayyar, publish approval se"
+  },
+  {
+   "naam": "Siri (Apple)",
+   "categories": [
+    "voice",
+    "robotics-iot"
+   ],
+   "haalat": "bridge tayyar, Apple ID consent ruka",
+   "paid": "Developer $99/year distribution",
+   "free": "Apnay device test muft",
+   "kaam": "Shortcuts/App Intents",
+   "kamzori": "Apple device/ID lazmi",
+   "muft_badal": "Shortcuts spec tayyar"
+  },
+  {
+   "naam": "GitHub / GitLab / GitBook",
+   "categories": [
+    "coding",
+    "office",
+    "automation"
+   ],
+   "haalat": "connected/publish",
+   "paid": "Paid plans mumkin",
+   "free": "Free repo/pages",
+   "kaam": "Code, publish muft badal, docs",
+   "kamzori": "Private/CI had",
+   "muft_badal": "Free public repo ftvip2023-spec/free-ai-tools"
+  }
+ ]
+}
