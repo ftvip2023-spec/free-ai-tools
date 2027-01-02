@@ -60,3 +60,12 @@ Har kaam ke baad lesson record lazmi: kis_ne, kya_kiya, galti_kahan,
 wajah, sudhaar, rokne_ka_rule (agli dafa galti rokne ka rule).
 Galti na ho to bhi likho kya acha hua aur woh rule jo dobara chalega.
 Ek hi galti dobara ho to tareeqa badlo, sirf sorry nahi.
+
+## Company audit structure upgrade (2027-01-02)
+Upar wali Audit Team ab poori company structure ke andar hai:
+`~/workspace/tools/ftvip-company-audit/` — 6 divisions, 26 departments
+(HR alag, Internal Audit & Meta-Audit alag), hierarchy Worker se Owner
+tak, har team manager + alag team auditor, department auditor, audit
+team ke upar meta-audit jo auditors ko audit kare, fail par position
+change phir replace, specialist rule (jo expert hai usi se wohi kaam).
+Gate wahi hai: 95+ FINAL, warna REDO, critical hamesha REDO.
